@@ -9,6 +9,7 @@
 ; 32 bytes
 ;
 ;! entry:  mult
+;! op:     unsigned 16x16=16
 ;! check:  custom
 ;! method: shift and add
 ;! from:   [BBC BASIC ROM](https://archive.org/details/BBCMicroCompendium/page/302/mode/1up?q=9236) multidimensional array access code (1981)

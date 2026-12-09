@@ -7,6 +7,7 @@
 ; 38 bytes
 ;
 ;! entry:  mult
+;! op:     unsigned 16x16=16
 ;! check:  custom
 ;! method: shift and add
 ;! from:   [The Commodore 64 BASIC/KERNAL ROM](https://github.com/mist64/c64ref/blob/master/Source/c64disasm/c64disasm_en.txt) at $b357 and [Applesoft II BASIC](https://6502disassembly.com/a2-rom/Applesoft.html) at $e2b8

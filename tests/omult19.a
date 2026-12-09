@@ -8,6 +8,7 @@
 ;
 ;! entry:  multiply24x24
 ;! random: 10000000
+;! op:     unsigned 24x24=48
 ;! check:  custom
 ;! method: shift and add
 ;! from:   [*Graphics Extension ROM*](http://www.computinghistory.org.uk/det/18670/Graphics%20Extension%20ROM%20for%20the%20BBC%20Microcomputer/) by Acornsoft (1985) at $beb5

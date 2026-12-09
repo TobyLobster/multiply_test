@@ -9,6 +9,9 @@
                                         once before testing starts (optional)
     ;! random: 10000000                 test this many random inputs, not every input
     ;! check:  custom                   use the hand written tests/NAME.c instead of op/in/out
+                                        ('op' may still be given, to say what is computed)
+    ;! compare: no                      leave this routine out of the README's 'X is faster and
+                                        smaller' notes (for routines that do more than 'op' says)
     ;! method: tables of squares        for the README (see tools/methods.py)
     ;! from:   Author (year)            for the README
     ;! notes:  free text                for the README results table
@@ -23,7 +26,7 @@ from pathlib import Path
 
 from .methods import METHODS
 
-KEYS = ("op", "in", "out", "entry", "init", "poke", "random", "check", "method", "from", "notes", "bits")
+KEYS = ("op", "in", "out", "entry", "init", "poke", "random", "check", "compare", "method", "from", "notes", "bits")
 REGISTERS = ("A", "X", "Y")
 FLAGS = {"C": 0x01, "Z": 0x02, "I": 0x04, "D": 0x08, "V": 0x40, "N": 0x80}
 
@@ -52,6 +55,7 @@ class Spec:
     init: str = ""                              # label or $address of one-time set up code
     random: int = 0
     custom: bool = False
+    compare: bool = True                        # include in the README's comparison notes
     method: str = ""
     source: str = ""                            # the 'from' line
     notes: str = ""
@@ -70,6 +74,15 @@ class Spec:
         if not self.x_bits:
             return ""
         return f"{self.x_bits}x{self.y_bits}={self.out_bits}" + (" (*signed*)" if self.signed else "")
+
+    @property
+    def job(self):
+        """What is computed, e.g. 'unsigned 16x16=16', for comparing routines that do the same
+        thing. Unlike 'kind' this is also set for a custom check that has an 'op' line."""
+        if not self.x_bits or not self.compare:
+            return ""
+        shift = f" >>{self.shift}" if self.shift else ""
+        return f"{'signed' if self.signed else 'unsigned'} {self.x_bits}x{self.y_bits}={self.out_bits}{shift}"
 
     @property
     def kind(self):
@@ -152,6 +165,11 @@ def load(path):
         else:
             spec.pokes.append((parse_location(target), value))
 
+    compare = raw.get("compare", "yes").lower()
+    if compare not in ("yes", "no"):
+        raise SpecError("'compare' can only be 'yes' or 'no'")
+    spec.compare = compare == "yes"
+
     check = raw.get("check", "")
     if check:
         if check != "custom":
@@ -159,24 +177,26 @@ def load(path):
         spec.custom = True
         if not spec.custom_file.is_file():
             raise SpecError(f"'check: custom' needs a {spec.custom_file.name} file")
-        for key in ("op", "in", "out", "poke"):
+        for key in ("in", "out", "poke"):
             if key in raw:
                 raise SpecError(f"'{key}' is not used with 'check: custom' (the .c file does that job)")
+    else:
+        for key in ("op", "in", "out"):
+            if key not in raw:
+                raise SpecError(f"missing ';! {key}:' line")
+
+    if "op" in raw:
+        m = OP_RE.match(raw["op"])
+        if not m:
+            raise SpecError(f"op '{raw['op']}' should look like 'unsigned 16x16=32' or 'signed 8x8=16', "
+                            "optionally followed by '>>8'")
+        spec.signed   = m.group(1) == "signed"
+        spec.x_bits   = int(m.group(2))
+        spec.y_bits   = int(m.group(3))
+        spec.out_bits = int(m.group(4))
+        spec.shift    = int(m.group(5) or 0)
+    if spec.custom:
         return spec
-
-    for key in ("op", "in", "out"):
-        if key not in raw:
-            raise SpecError(f"missing ';! {key}:' line")
-
-    m = OP_RE.match(raw["op"])
-    if not m:
-        raise SpecError(f"op '{raw['op']}' should look like 'unsigned 16x16=32' or 'signed 8x8=16', "
-                        "optionally followed by '>>8'")
-    spec.signed   = m.group(1) == "signed"
-    spec.x_bits   = int(m.group(2))
-    spec.y_bits   = int(m.group(3))
-    spec.out_bits = int(m.group(4))
-    spec.shift    = int(m.group(5) or 0)
 
     m = re.match(r"^x\s*=\s*(.*?)\s+y\s*=\s*(.*)$", raw["in"])
     if not m:

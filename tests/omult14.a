@@ -12,7 +12,7 @@
 ;! method: shift and add
 ;! from:   [FastBasic](https://github.com/dmsc/fastbasic/blob/master/src/interp/mul.asm) BASIC interpreter for the Atari 8-bit computers (2017)
 ;! bits:   16x16=16 (*partial result,low 16 bits only*)
-;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result (Note: omult6.a is faster and smaller)
+;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result
 
 * = $0200
 

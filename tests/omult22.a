@@ -49,6 +49,7 @@
 ;
 ;! entry:  mult
 ;! random: 10000000
+;! op:     unsigned 32x32=64
 ;! check:  custom
 ;! method: modified shift and add
 ;! from:   [Dr Jefyll](http://forum.6502.org/viewtopic.php?f=9&t=689&start=0#p19958) (2012) with modifications and expanded to 32 bit by TobyLobster (2023)

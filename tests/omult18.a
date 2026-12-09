@@ -10,6 +10,7 @@
 ; 76 bytes
 ;
 ;! op:     unsigned 16x16=32
+;! compare: no
 ;! in:     x = $14,$15  y = $04,$05
 ;! out:    $24, $25, $26, $27
 ;! entry:  mmpyu

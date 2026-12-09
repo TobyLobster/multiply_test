@@ -228,6 +228,7 @@ header lines in tests/NAME.a:
                                    (tables it builds count towards the size)
   ;! random: 10000000              test this many random inputs, not all of them
   ;! check:  custom                use tests/NAME.c to check instead of op/in/out
+  ;! compare: no                   leave out of the README's 'X is faster and smaller' notes
   ;! method: tables of squares     README 'Method' column (list: tools/methods.py)
   ;! from:   Author (year)         README 'From' column; markdown allowed
   ;! bits:   ...                   optional override for the README 'Bits' column

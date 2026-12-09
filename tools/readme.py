@@ -36,6 +36,18 @@ class Routine:
     def bytes(self):
         return int(self.results["bytes"]) if self.results else None
 
+    def beaten_by(self, routines):
+        """A note naming the routines that do the same job in fewer cycles and fewer bytes."""
+        if not self.results or not self.spec.job:
+            return ""
+        better = [r.name for r in routines if r is not self and r.results and r.spec.job == self.spec.job
+                  and r.cycles < self.cycles and r.bytes < self.bytes]
+        if not better:
+            return ""
+        better.sort(key=natural)
+        names = better[0] if len(better) == 1 else ", ".join(better[:-1]) + " and " + better[-1]
+        return f"({names} {'is' if len(better) == 1 else 'are'} faster and smaller)"
+
     def notes(self):
         notes = self.spec.notes
         init = int(self.results.get("InitBytes", 0)) if self.results else 0
@@ -64,7 +76,7 @@ def implementations(routines):
     return table(["Source code", "Bits", "Method", "From"], "lccl", rows)
 
 
-def results_rows(routines, medals):
+def results_rows(routines, medals, compare=False):
     rows = []
     tested = [r for r in routines if r.results]
     # Medals go to the fastest and the smallest of each bit size, where there is more than one
@@ -81,6 +93,8 @@ def results_rows(routines, medals):
             size = f" {r.spec.x_bits}x{r.spec.y_bits}={r.spec.out_bits}" if mixed else ""
             awards = [word + size for word, won in (("fastest", r.cycles == fastest), ("smallest", r.bytes == smallest)) if won]
             notes = r.notes()
+            if compare:
+                notes = " ".join(filter(None, [notes, r.beaten_by(routines)]))
             if awards:
                 notes = f":1st_place_medal: {' and '.join(awards)}" + (f". {notes}" if notes else "")
             rows.append([r.link, r.results["AverageCycles"], r.results["MinCycles"], r.results["MaxCycles"],
@@ -90,7 +104,7 @@ def results_rows(routines, medals):
     return table(["Source code", "Average cycles", "Min", "Max", "Memory (bytes)", "Zero page (bytes)", "Notes"], "lrrrrrl", rows)
 
 
-def results(routines, medals=False):
+def results(routines, medals=False, compare=False):
     """The results table sorted by speed, with collapsed copies sorted by memory and by name.
     With medals, the fastest and the smallest routines are marked."""
     worst = float("inf")
@@ -99,11 +113,11 @@ def results(routines, medals=False):
     by_name = sorted(routines, key=lambda r: natural(r.name))
 
     lines = ["Sorted by average cycles (fastest first):", ""]
-    lines += results_rows(by_cycles, medals)
+    lines += results_rows(by_cycles, medals, compare)
     for summary, ordered in (("The same table sorted by memory (smallest first)", by_memory),
                              ("The same table sorted by name", by_name)):
         lines += ["", "<details>", f"<summary>{summary}</summary>", ""]
-        lines += results_rows(ordered, medals)
+        lines += results_rows(ordered, medals, compare)
         lines += ["", "</details>"]
     return lines
 
@@ -119,8 +133,8 @@ def sections():
         "implementations-misc":     implementations(group("misc")),
         "results-8x8":              results(kind("unsigned 8x8=16"), medals=True),
         "results-16x16":            results(kind("unsigned 16x16=32"), medals=True),
-        "results-signed":           results(group("signed"), medals=True),
-        "results-misc":             results(group("misc")),
+        "results-signed":           results(group("signed"), medals=True, compare=True),
+        "results-misc":             results(group("misc"), compare=True),
     }
 
 

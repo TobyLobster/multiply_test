@@ -9,6 +9,7 @@
 ; 36 bytes
 ;
 ;! entry:  mult
+;! op:     unsigned 16x16=16
 ;! check:  custom
 ;! method: shift and add
 ;! from:   Modified version of omult16

@@ -6,6 +6,7 @@
 ; 50 bytes
 ;
 ;! op:     unsigned 16x16=32
+;! compare: no
 ;! in:     x = $02,$03  y = $04,$05
 ;! out:    Y, X, $08, $09
 ;! entry:  mult
