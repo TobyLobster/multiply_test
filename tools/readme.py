@@ -112,6 +112,8 @@ def results(routines, medals=False, compare=False):
     by_memory = sorted(routines, key=lambda r: (r.bytes if r.results else worst, r.cycles or 0, natural(r.name)))
     by_name = sorted(routines, key=lambda r: natural(r.name))
 
+    if len(routines) < 2:
+        return results_rows(by_cycles, medals, compare)     # nothing to sort
     lines = ["Sorted by average cycles (fastest first):", ""]
     lines += results_rows(by_cycles, medals, compare)
     for summary, ordered in (("The same table sorted by memory (smallest first)", by_memory),
@@ -127,13 +129,17 @@ def sections():
     routines = [Routine(name) for name in all_names()]
     group = lambda g: [r for r in routines if r.group == g]
     kind = lambda k: [r for r in group("unsigned") if r.spec.kind == k]
+    signed = lambda k: [r for r in group("signed") if r.spec.kind == k]
+    signed_other = [r for r in group("signed") if r.spec.kind not in ("signed 8x8=16", "signed 16x16=32")]
     return {
         "implementations-unsigned": implementations(group("unsigned")),
         "implementations-signed":   implementations(group("signed")),
         "implementations-misc":     implementations(group("misc")),
         "results-8x8":              results(kind("unsigned 8x8=16"), medals=True),
         "results-16x16":            results(kind("unsigned 16x16=32"), medals=True),
-        "results-signed":           results(group("signed"), medals=True, compare=True),
+        "results-signed-8x8":       results(signed("signed 8x8=16"), medals=True, compare=True),
+        "results-signed-16x16":     results(signed("signed 16x16=32"), medals=True, compare=True),
+        "results-signed-other":     results(signed_other, medals=True, compare=True),
         "results-misc":             results(group("misc"), compare=True),
     }
 
