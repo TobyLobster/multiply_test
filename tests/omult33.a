@@ -12,9 +12,9 @@
 ;! op:     unsigned 16x16=16
 ;! check:  custom
 ;! method: shift and add
-;! from:   Modified version of omult16
+;! from:   [BBC BASIC ROM](https://archive.org/details/BBCMicroCompendium/page/302/mode/1up?q=9236) routine (omult16), with the overflow check fixed
 ;! bits:   16x16=16 (*partial result,low 16 bits only*)
-;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result (fixed so overflow is properly detected)
+;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result (omult16 with the overflow check fixed)
 
 multiplicand = $02
 multiplier   = $04
