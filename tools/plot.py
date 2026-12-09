@@ -1,4 +1,5 @@
 """Draws the memory vs speed graphs, and the error maps for the approximate routines."""
+import math
 import sys
 from dataclasses import dataclass
 
@@ -85,6 +86,98 @@ def is_good(result, others):
     return True
 
 
+# Places to try for a black label, nearest first: (x offset, y offset, horizontal alignment)
+# in points. The routine's own LABEL_OFFSETS entry, if any, is tried before these.
+def label_candidates():
+    for d in (5, 9, 14, 20, 27, 35, 44, 54, 65, 77, 90, 104, 119, 135, 152, 170):
+        # beside the dot first, then diagonals, then above and below, then the directions between
+        for angle in (0, 180, 45, 315, 135, 225, 90, 270, 20, 340, 160, 200, 68, 292, 112, 248):
+            x = d * math.cos(math.radians(angle))
+            y = d * math.sin(math.radians(angle))
+            if abs(x) < 0.3 * d:
+                yield (0, round(y) + 2 if y > 0 else round(y) - 9, "center")
+            else:
+                # text is about 10 points tall, with its baseline at the offset
+                yield (round(x), round(y) - 3 if y >= 0 else round(y) - 6, "left" if x > 0 else "right")
+
+
+def overlaps(box, others):
+    return any(box.x0 < o.x1 and o.x0 < box.x1 and box.y0 < o.y1 and o.y0 < box.y1 for o in others)
+
+
+def place_labels(fig, ax, diagram, good):
+    """Label the good routines in black, on top of everything else, moving each label to the
+    nearest spot where it does not overlap another black label or cover another orange dot."""
+    from matplotlib.transforms import Bbox
+
+    renderer = fig.canvas.get_renderer()
+    visible = [r for r in good if diagram.xlimit[0] <= r.bytes <= diagram.xlimit[1]
+               and diagram.ylimit[0] <= r.ave <= diagram.ylimit[1]]
+    axes_box = ax.get_window_extent(renderer)
+
+    # The dots themselves are obstacles too (but a label may sit beside its own dot)
+    dots = {}
+    radius = 4 * fig.dpi / 72
+    for r in visible:
+        x, y = ax.transData.transform((r.bytes, r.ave))
+        dots[r.title] = Bbox.from_extents(x - radius, y - radius, x + radius, y + radius)
+
+    def leader_end(x, y, align):
+        """Where a line from the dot meets a label at this offset (None if it is close enough)."""
+        if max(abs(x), abs(y)) <= 16:
+            return None
+        return (x, y - 1 if y > 0 else y + 9) if align == "center" else (x - 1 if x > 0 else x + 1, y + 3)
+
+    def leader_points(r, end):
+        """Points along a leader line, in pixels."""
+        if end is None:
+            return []
+        x0, y0 = ax.transData.transform((r.bytes, r.ave))
+        x1, y1 = x0 + end[0] * fig.dpi / 72, y0 + end[1] * fig.dpi / 72
+        return [(x0 + (x1 - x0) * i / 24, y0 + (y1 - y0) * i / 24) for i in range(4, 25)]
+
+    def covers(box, points):
+        return any(box.x0 < x < box.x1 and box.y0 < y < box.y1 for x, y in points)
+
+    placed = []         # boxes of the black labels so far
+    lines = []          # points along their leader lines
+    for r in sorted(visible, key=lambda r: (r.bytes, r.ave, r.title)):
+        candidates = list(label_candidates())
+        if r.title in LABEL_OFFSETS:
+            x, y = LABEL_OFFSETS[r.title]
+            # (the entries that put a label to the left of its dot were tuned for the grey text)
+            candidates.insert(0, (-5, y, "right") if x < 0 else (x, y, "left"))
+        label = ax.annotate(r.title, xy=(r.bytes, r.ave), xytext=candidates[0][:2],
+                            textcoords="offset points", color="black", zorder=5)
+        obstacles = placed + [box for title, box in dots.items() if title != r.title]
+        # First look for a place where the lines are clear of the labels too; failing that,
+        # one where at least no two labels overlap.
+        found = False
+        for strict in (True, False):
+            for x, y, align in candidates:
+                label.set_position((x, y))
+                label.set_ha(align)
+                box = label.get_window_extent(renderer)
+                inside = (box.x0 >= axes_box.x0 and box.x1 <= axes_box.x1 and
+                          box.y0 >= axes_box.y0 and box.y1 <= axes_box.y1)
+                line = leader_points(r, leader_end(x, y, align))
+                clear = not strict or (not covers(box, lines) and not any(covers(other, line) for other in placed))
+                if inside and clear and not overlaps(box, obstacles):
+                    found = True
+                    break
+            if found:
+                break
+        if not found:
+            print(f"  warning: no clear place found for the label of {r.title} in {diagram.filename}")
+        # A label that had to move away from its dot gets a thin line back to it
+        if line:
+            ax.annotate("", xy=(r.bytes, r.ave), xytext=leader_end(x, y, align), textcoords="offset points",
+                        arrowprops={"arrowstyle": "-", "color": "black", "linewidth": 0.5, "shrinkB": 4},
+                        zorder=4)
+        placed.append(box)
+        lines += line
+
+
 def plot_diagram(plt, diagram, results):
     chosen = [r for r in results if r.kind == diagram.kind and (not diagram.method or r.method == diagram.method)]
     good = [r for r in chosen if is_good(r, chosen)]
@@ -104,9 +197,12 @@ def plot_diagram(plt, diagram, results):
         ax.scatter(x, y, color=colour)
         ax.errorbar(x, y, yerr=errors, capsize=3, fmt="none", color=colour)
 
-    for r in chosen:
+    # Grey labels go underneath, in their usual places. Black labels are drawn on top of them
+    # (they may cover grey ones) and are placed so that no two black labels overlap.
+    for r in bad:
         ax.annotate(r.title, xy=(r.bytes, r.ave), xytext=LABEL_OFFSETS.get(r.title, DEFAULT_OFFSET),
-                    textcoords="offset points", color="black" if r in good else "lightgrey")
+                    textcoords="offset points", color="lightgrey", zorder=3)
+    place_labels(fig, ax, diagram, good)
 
     plt.title(diagram.title)
     plt.savefig(config.RESULTS / f"{diagram.filename}.svg", metadata={"Date": None})

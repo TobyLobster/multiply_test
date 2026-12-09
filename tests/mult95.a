@@ -28,7 +28,7 @@
 ;! entry:  umult
 ;! poke:   D=0
 ;! method: shift and add
-;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967) (2026)
 ;! notes:  Rolling right shift/add; destructive multiplier; 4-way unroll
 x0 = $10
 x1 = $11

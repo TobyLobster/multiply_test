@@ -1256,28 +1256,6 @@ z
     </g>
    </g>
    <g id="text_17">
-    <!-- mult72 -->
-    <g transform="translate(286.988 336.288299) scale(0.1 -0.1)">
-     <use xlink:href="#DejaVuSans-50"/>
-     <use xlink:href="#DejaVuSans-58" transform="translate(97.40625 0)"/>
-     <use xlink:href="#DejaVuSans-4f" transform="translate(160.78125 0)"/>
-     <use xlink:href="#DejaVuSans-57" transform="translate(188.5625 0)"/>
-     <use xlink:href="#DejaVuSans-1a" transform="translate(227.765625 0)"/>
-     <use xlink:href="#DejaVuSans-15" transform="translate(291.390625 0)"/>
-    </g>
-   </g>
-   <g id="text_18">
-    <!-- mult73 -->
-    <g transform="translate(427.604 363.937506) scale(0.1 -0.1)">
-     <use xlink:href="#DejaVuSans-50"/>
-     <use xlink:href="#DejaVuSans-58" transform="translate(97.40625 0)"/>
-     <use xlink:href="#DejaVuSans-4f" transform="translate(160.78125 0)"/>
-     <use xlink:href="#DejaVuSans-57" transform="translate(188.5625 0)"/>
-     <use xlink:href="#DejaVuSans-1a" transform="translate(227.765625 0)"/>
-     <use xlink:href="#DejaVuSans-16" transform="translate(291.390625 0)"/>
-    </g>
-   </g>
-   <g id="text_19">
     <!-- Multiply by repeated addition (8x8=16 bit), Memory vs speed -->
     <g transform="translate(202.157813 54.48) scale(0.12 -0.12)">
      <defs>
@@ -1515,6 +1493,28 @@ z
      <use xlink:href="#DejaVuSans-48" transform="translate(2901.65625 0)"/>
      <use xlink:href="#DejaVuSans-48" transform="translate(2963.1875 0)"/>
      <use xlink:href="#DejaVuSans-47" transform="translate(3024.71875 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- mult72 -->
+    <g transform="translate(286.988 336.288299) scale(0.1 -0.1)">
+     <use xlink:href="#DejaVuSans-50"/>
+     <use xlink:href="#DejaVuSans-58" transform="translate(97.40625 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(160.78125 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(188.5625 0)"/>
+     <use xlink:href="#DejaVuSans-1a" transform="translate(227.765625 0)"/>
+     <use xlink:href="#DejaVuSans-15" transform="translate(291.390625 0)"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- mult73 -->
+    <g transform="translate(427.604 363.937506) scale(0.1 -0.1)">
+     <use xlink:href="#DejaVuSans-50"/>
+     <use xlink:href="#DejaVuSans-58" transform="translate(97.40625 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(160.78125 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(188.5625 0)"/>
+     <use xlink:href="#DejaVuSans-1a" transform="translate(227.765625 0)"/>
+     <use xlink:href="#DejaVuSans-16" transform="translate(291.390625 0)"/>
     </g>
    </g>
   </g>

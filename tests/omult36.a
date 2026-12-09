@@ -5,7 +5,7 @@
 ;! init:   umul32_init
 ;! random: 10000000
 ;! method: tables of squares
-;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119780#p119780)
+;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119780#p119780) (2026)
 ;! notes:
 
 ; Usage

@@ -29,7 +29,7 @@
 ;! poke:   D=0 $21=$02 $23=$06 $25=$04 $27=$08 $29=$02 $2b=$06 $2d=$04 $2f=$08 $31=$02 $33=$06
 ;! random: 10000000
 ;! method: tables of squares
-;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967) (2026)
 ;! notes:  Fused 24-bit quarter-square rows; two high-plane pointers replaced by patched absolute-Y loads; Firemonger/Repose lineage
 x0 = $20
 x1 = $28

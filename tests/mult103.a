@@ -33,8 +33,8 @@
 ;! entry:  mult
 ;! poke:   D=0 $21=$02 $23=$04
 ;! method: tables of squares
-;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
-;! notes:  Shared sum/difference planes; negative borrow compensation
+;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967) (2026)
+;! notes:  Shared sum/difference planes; negative borrow compensation; Alternative entry point if carry known set
 z0 = $10
 ; z1 in A
 p0 = $20

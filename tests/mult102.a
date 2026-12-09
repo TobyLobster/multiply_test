@@ -28,7 +28,7 @@
 ;! entry:  umult
 ;! poke:   D=0 $21=$02 $23=$04 $2d=$02 $2f=$02
 ;! method: tables of squares
-;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967) (2026)
 ;! notes:  Overlapping quarter-square; aliased pointer inputs, direct accumulation
 x0 = $2c
 x1 = $2e
