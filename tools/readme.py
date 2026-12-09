@@ -67,11 +67,19 @@ def implementations(routines):
 def results_rows(routines, medals):
     rows = []
     tested = [r for r in routines if r.results]
-    fastest = min((r.cycles for r in tested), default=None) if medals else None
-    smallest = min((r.bytes for r in tested), default=None) if medals else None
+    # Medals go to the fastest and the smallest of each bit size, where there is more than one
+    # routine of that size to compare. In a table of mixed sizes the medal names the size.
+    sizes = {}
+    for r in tested:
+        sizes.setdefault(r.spec.kind, []).append(r)
+    mixed = len(sizes) > 1
+    best = {kind: (min(r.cycles for r in group), min(r.bytes for r in group))
+            for kind, group in sizes.items() if medals and kind and len(group) > 1}
     for r in routines:
         if r.results:
-            awards = [word for word, won in (("fastest", r.cycles == fastest), ("smallest", r.bytes == smallest)) if won]
+            fastest, smallest = best.get(r.spec.kind, (None, None))
+            size = f" {r.spec.x_bits}x{r.spec.y_bits}={r.spec.out_bits}" if mixed else ""
+            awards = [word + size for word, won in (("fastest", r.cycles == fastest), ("smallest", r.bytes == smallest)) if won]
             notes = r.notes()
             if awards:
                 notes = f":1st_place_medal: {' and '.join(awards)}" + (f". {notes}" if notes else "")
@@ -111,7 +119,7 @@ def sections():
         "implementations-misc":     implementations(group("misc")),
         "results-8x8":              results(kind("unsigned 8x8=16"), medals=True),
         "results-16x16":            results(kind("unsigned 16x16=32"), medals=True),
-        "results-signed":           results(group("signed")),
+        "results-signed":           results(group("signed"), medals=True),
         "results-misc":             results(group("misc")),
     }
 
