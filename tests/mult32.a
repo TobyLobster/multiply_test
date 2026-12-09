@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiplication, 16 bit result
 ; Average cycles: 117.14
 ; 592 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $02  y = $03
+;! out:    $04, $05
+;! entry:  mul
+;! method: four bit multiply
+;! from:   [keldon at everything2](https://everything2.com/user/keldon/writeups/Fast+6502+multiplication) (2017)
 
 
 a0 = $02

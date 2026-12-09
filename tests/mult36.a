@@ -4,6 +4,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 957.01
 ; 55 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $04,$05
+;! out:    $06, $07, $08, $09
+;! entry:  dubmul
+;! poke:   P=$01
+;! method: shift and add
+;! from:   [*Best of Personal Computer World, ASSEMBLER ROUTINES FOR THE 6502*](https://archive.org/details/assembler-routines-for-the-6502/page/162/mode/2up) by David Barrow (1985)
 
 
 mplr = $02

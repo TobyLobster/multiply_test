@@ -7,6 +7,13 @@
 ; 16 bit x 16 bit multiply, 16 bit result (low bytes).
 ; Average cycles: 91.95
 ; 36 bytes
+;
+;! entry:  mult
+;! check:  custom
+;! method: shift and add
+;! from:   Modified version of omult16
+;! bits:   16x16=16 (*partial result,low 16 bits only*)
+;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result (fixed so overflow is properly detected)
 
 multiplicand = $02
 multiplier   = $04

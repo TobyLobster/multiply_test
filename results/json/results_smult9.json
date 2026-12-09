@@ -1,0 +1,15 @@
+{
+    "results": {
+        "title": "smult9",
+        "bytes": "81",
+        "AverageCycles": "570.00",
+        "MinCycles": "399",
+        "MaxCycles": "741",
+        "Inputs": "4294967296",
+        "ZeroPage": "8",
+        "ZeroPageUse": "$02-$09",
+        "Mode": "exhaustive",
+        "InitBytes": "0",
+        "Hash": "7b63ef2735950c0c"
+    }
+}

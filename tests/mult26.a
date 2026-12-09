@@ -5,6 +5,14 @@
 ; 8 bit x 8 bit multiply, 16 bit result
 ; Average cycles: 278
 ; 47 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $02  y = $03
+;! out:    $04, $05
+;! entry:  mult
+;! method: shift and add
+;! from:   [frantik at NesDev](https://www.nesdev.org/wiki/8-bit_Multiply) (2017)
+;! notes:  *bug fixed*
 
 
 value1  = $02

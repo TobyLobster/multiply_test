@@ -6,6 +6,14 @@
 ; 16 bit x 16 bit multiply, 32 bit result
 ; Average cycles: 567
 ; 137 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $04,$05  y = $02,$03
+;! out:    $06, $07, $08, $09
+;! entry:  mult
+;! method: shift and add
+;! from:   mult39 combined into a 16 bit multiply by TobyLobster (2022)
+;! notes:  I use mult39 from *Revs* and combine to make 16x16
 
 
 inputA = $02        ; 2 bytes (a0,a1)

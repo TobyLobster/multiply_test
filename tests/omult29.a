@@ -4,6 +4,15 @@
 ; 16 bit x 8 bit unsigned multiply, 16 bit result (low bytes)
 ; Average cycles: 267.00
 ; 34 bytes
+;
+;! op:     unsigned 16x8=16
+;! in:     x = $02,$03  y = A
+;! out:    $04, $05
+;! entry:  JJ0
+;! method: shift and add
+;! from:   [*Splitting the Atom (The Acorn Recommended Advanced User Guide)*](https://site.acornatom.nl/boeken/splitting-the-atom.pdf) by J.R. Stevenson and John C. Rockett (early 1980s)
+;! bits:   16x8=16 (*partial result, low 16 bits only*)
+;! notes:  16 x 8 bit unsigned multiply, *ONLY low 16 bit* result
 
 * = $0200
 

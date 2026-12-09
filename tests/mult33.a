@@ -5,6 +5,15 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 609.86
 ; 1276 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $03,$02  y = $05,$04
+;! out:    $09, $08, $07, $06
+;! entry:  mult
+;! poke:   P=$01
+;! method: tables of squares
+;! from:   [Retro64](https://retro64.altervista.org/ProgrammingExamples/AssemblyLanguage/fast_mult_16bit_v05_pres.txt) (2019)
+;! notes:  with test code removed, and tables page aligned. Stores numbers in MSB order
 
 ;
 ; UNUSUALLY FOR 6502, THIS ROUTINE STORES NUMBERS IN MSB FIRST ORDER - BEWARE!

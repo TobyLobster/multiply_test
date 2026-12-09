@@ -5,6 +5,14 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 150.47
 ; 28 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = X  y = $03
+;! out:    $03, A
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Elite* (BBC Micro)](https://www.bbcelite.com/cassette/main/subroutine/mu11.html) (1984)
+;! notes:  tweaked to handle X=0 on input
 
 
 T = $02

@@ -4,6 +4,14 @@
 ; 16 bit x 16 bit unsigned multiplication, 32 bit result
 ; Average cycles: 238.07
 ; 2219 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $04,$05  y = $02,$03
+;! out:    $06, $07, $08, $09
+;! entry:  multiply_16bit_unsigned
+;! poke:   P=$01
+;! method: tables of squares
+;! from:   [Jackasser at codebase64](https://codebase64.org/doku.php?id=base:seriously_fast_multiplication) (2015)
 
 
 T1      = $02

@@ -28,6 +28,13 @@
 ;
 ; --------> shift ->
 ;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $04,$05
+;! out:    $04, $05, $06, $07
+;! entry:  mult
+;! method: modified shift and add
+;! from:   [Dr Jefyll](http://forum.6502.org/viewtopic.php?f=9&t=689&start=0#p19958) (2012) with modifications by TobyLobster (2023)
+;! notes:  mult59 but I use fixed zero page addresses, remove 'decrement to avoid clc'
 
 
 ; 16 bit x 16 bit unsigned multiply, 32 bit result

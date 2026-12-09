@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 1174.08
 ; 28 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = A  y = X
+;! out:    A, Y
+;! entry:  mult
+;! method: repeated addition
+;! from:   TobyLobster (2023)
 
 * = $0200
 

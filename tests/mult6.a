@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 137.21
 ; 620 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $80  y = $81
+;! out:    $84, $85
+;! entry:  mult
+;! method: tables of squares
+;! from:   [eurorusty at everything2](https://everything2.com/user/eurorusty/writeups/Fast+6502+multiplication) (2013)
 
 
 ; multiplies var_a * var_b

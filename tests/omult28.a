@@ -4,6 +4,15 @@
 ; 24 bit x 8 bit unsigned multiply, 24 bit result (high bytes)
 ; Average cycles: 897.00
 ; 24 bytes
+;
+;! op:     unsigned 24x8=24 >>8
+;! in:     x = $03,$04,$05  y = $02
+;! out:    $06, $07, A
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Starship Command*](http://www.level7.org.uk/miscellany/starship-command-disassembly.txt) at $1095 (1983)
+;! bits:   24x8=24 (*partial result, high 24 bits only*)
+;! notes:  24 x 8 bit unsigned multiply, *ONLY high 24 bit* result
 
 * = $0200
 

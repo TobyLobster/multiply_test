@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 45.99
 ; 2077 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = A  y = X
+;! out:    Y, A
+;! entry:  mult
+;! method: tables of squares
+;! from:   [Jackasser at codebase64](https://codebase64.org/doku.php?id=base:seriously_fast_multiplication) (2015)
 
 
 PRODUCT = $03

@@ -4,6 +4,14 @@
 ; 8 bit x 8 bit signed multiply, 16 bit result
 ; Average cycles: 158.00
 ; 39 bytes
+;
+;! op:     signed 8x8=16
+;! in:     x = A  y = $03
+;! out:    $04, A
+;! entry:  mpy
+;! method: shift and add
+;! from:   [*EDN* magazine (5th Sept 1979)](https://archive.org/details/edn-1979_09_05/page/118/mode/2up), article by Arch D Robison
+;! notes:  8 x 8 bit *signed* multiply (16 bit result)
 
 plier = $02
 cand  = $03

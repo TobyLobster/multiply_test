@@ -5,6 +5,13 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 751
 ; 38 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $04,$05
+;! out:    $06, $07, $08, $09
+;! entry:  mult
+;! method: shift and add
+;! from:   [*6502 Software Design*](https://archive.org/details/6502softwaredesi0000scan/page/124/mode/1up) by Leo J Scanlon (1980) and [codebase64](https://www.codebase64.org/doku.php?id=base:16bit_multiplication_32-bit_product) (2015)
 
 
 multiplier      = $02               ; 2 bytes

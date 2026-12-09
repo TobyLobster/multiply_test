@@ -25,6 +25,13 @@
 ; Error 5: 1
 ;
 ; Root-mean-square deviation: 211.64 (smaller is better)
+;
+;! entry:  mult
+;! check:  custom
+;! method: logarithms
+;! from:   from articles by Gunnar 'Krill' Ruthenburg / Plush in the German *GO64!* magazine (2000), via [codebase64](https://codebase64.org/doku.php?id=base:mathematics_in_assembly_part_6)
+;! bits:   8x8=8 (*partial result, approx high byte*)
+;! notes:  8 x 8 bit unsigned multiply, 8 bit high byte *approximate* result
 
 * = $0200
 

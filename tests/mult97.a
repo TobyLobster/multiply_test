@@ -1,0 +1,83 @@
+; mult97.a
+; Author: Repose
+; 8 x 8 bit unsigned multiply, 16 bit result.
+; Single square table and parity correction
+; Repose implementation of established arithmetic identities; no claim of priority for the mathematical identity.
+;
+; Input (each byte provided ONCE; little endian): x0=$10, y0=$12
+; Output (little endian): z0=$14, z1=A
+; Clobbers: A, X, Y, N/V/Z/C and private ZP listed below; inputs need not survive.
+; D=0 on entry, normal JSR/RTS, no interrupt-time sharing.
+; No self-modifying code; tables and instructions may reside in ROM.
+; Extra stack scratch: 1 byte(s), excluding caller return address.
+; Image load: $0200; multiplication entry: $0400.
+; No initialization required.
+; Timing includes final RTS; excludes caller JSR, input binding and one-time init.
+; Exact min/max: 59 / 78 cycles.
+; Average cycles: 68.494140625 (exhaustive).
+; Exact rational mean: 35069/512
+; Code bytes (excl init): 48; data bytes: 512; total: 560.
+; One-time init bytes (excluded): 0; full assembled image: 560 bytes.
+; ZP bytes (unique input/output/scratch): 3; $10, $12, $14.
+; No executable code in ZP. All instructions documented NMOS 6502.
+; Reassembled image replay: 131,072 cases, zero arithmetic mismatches.
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $10  y = $12
+;! out:    $14, A
+;! entry:  mult
+;! poke:   D=0
+;! method: tables of squares
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! notes:  Single square table and parity correction
+x0 = $10
+y0 = $12
+z0 = $14
+; z1 in A
+* = $0200
+data_start
+tables
+    !for i,0,255 {
+        !byte <(i*i)
+    }
+    !for i,0,255 {
+        !byte >(i*i)
+    }
+data_end
+* = $0400
+code_start
+mult
+umult8
+umult
+    lda x0
+    clc
+    adc y0
+    ror
+    tay
+    php
+    sec
+    sbc y0
+    bcs L2011
+    eor #$ff
+    adc #$01
+L2011
+    tax
+    sec
+    lda tables+$0000,y
+    sbc tables+$0000,x
+    sta z0
+    lda tables+$0100,y
+    sbc tables+$0100,x
+    plp
+    bcc L202f
+    tax
+    lda z0
+    clc
+    adc y0
+    sta z0
+    txa
+    adc #$00
+L202f
+    rts
+code_end
+

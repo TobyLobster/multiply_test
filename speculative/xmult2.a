@@ -1,0 +1,68 @@
+; smult11.a
+; from Microcomputing magazine (June 1981) https://archive.org/details/kilobaudmagazine-1981-06/page/n117/mode/2up
+;
+; Uses Booth's algorithm. (slower than the regular shift-and-add algorithm, but interesting)
+; See https://en.wikipedia.org/wiki/Booth%27s_multiplication_algorithm
+;
+; 16 bit x 16 bit unsigned multiply, 32 bit result
+; Average cycles: 1410.26
+; 75 bytes
+;
+; BUG: In general multiplier=$8000 is problematic.
+;      e.g. $8000 x $1 returns $8000 but should be $FFFF8000 for a signed multiply
+
+* = $0200
+
+mplr  = $02     ; 2 bytes
+mpnd  = $04     ; 2 bytes
+prod  = $06     ; 4 bytes
+lastm = $0a
+
+mult16s
+    lda #0              ; Clear P2 and P3 of product
+    sta prod+2
+    sta prod+3
+    sta lastm           ; Clear LASTM
+    ldx #16             ; Multiplier bit count = 16
+    clc                 ;
+nxtbt
+    jsr rmplr           ; Go get next multiplier bit
+    php                 ;  and save it (as Carry)
+    ror lastm           ;  and put it in LASTM
+    bit lastm           ; This bit (N) = last bit (V)?
+    bpl chkpos
+    bvs align
+    sec                 ; No. N = 1 and V = 0, so
+    lda prod+2          ;  subtract multiplicand
+    sbc mpnd
+    sta prod+2
+    lda prod+3
+    sbc mpnd+1
+    jmp sp3
+chkpos
+    bvc align
+    clc                 ; No. N = 0 and V = 1, so
+    lda prod+2          ;  add multiplicand
+    adc mpnd
+    sta prod+2
+    lda prod+3
+    adc mpnd+1
+sp3
+    sta prod+3          ; Store product MSBY (P3)
+align
+    clc
+    bit prod+3          ; P3 negative?
+    bpl rprod           ; No.  Continue with Carry = 0
+    sec                 ; Yes.  Set Carry = 1
+rprod
+    ror prod+3          ; Rotate product right
+    ror prod+2
+    ror prod+1
+    ror prod
+    plp                 ; Retrieve Carry from Stack
+    dex                 ; Decrement bit count
+    bne nxtbt           ; Loop until 16 bits are done
+rmplr
+    ror mplr+1          ; Rotate multiplier right
+    ror mplr
+    rts

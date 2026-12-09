@@ -5,6 +5,15 @@
 ;
 ; Average cycles: 168.90
 ; 2162 bytes
+;
+;! op:     unsigned 24x8=24 >>8
+;! in:     x = $03,$04,$05  y = $02
+;! out:    $06, $07, $08
+;! entry:  mul24x8
+;! method: tables of squares
+;! from:   TobyLobster (2023)
+;! bits:   24x8=24 (*partial result, high 24 bits only*)
+;! notes:  24 x 8 bit unsigned multiply, *ONLY high 24 bit* result
 
 multiplier = $02
 input0  = $03

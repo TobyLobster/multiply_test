@@ -5,6 +5,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 695.00
 ; 38 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $06,$07
+;! out:    $02, $03, $04, $05
+;! entry:  usmul
+;! method: shift and add
+;! from:   [*How to program the Apple II Using 6502 Assembly Language*](https://archive.org/details/Using_6502_Assembly_Language/page/n197/mode/2up) by Randy Hyde (1981)
+;! notes:  optimised slightly
 
 
 mulplr  = $02

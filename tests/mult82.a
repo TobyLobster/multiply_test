@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply
 ; Average cycles: 67.24
 ; 827 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $02  y = $03
+;! out:    $04, $05
+;! entry:  mult
+;! method: tables of squares
+;! from:   [*Retro Software*](http://www.retrosoftware.co.uk/wiki/index.php?title=Fast_multiplication_routines) (2008)
 
 
 num1 = $02

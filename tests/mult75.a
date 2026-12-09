@@ -5,6 +5,14 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 205.90
 ; 24 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $02  y = $03
+;! out:    A, $04
+;! entry:  mpy
+;! method: shift and add
+;! from:   *Practical Microcomputer Programming* by Walter J Weller (1980)
+;! notes:  *bugs fixed*
 
 
 * = $0200

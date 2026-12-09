@@ -1,9 +1,0 @@
-{
-    "results": {
-        "title": "omult16",
-        "bytes": "32",
-        "AverageCycles": "223.66",
-        "MinCycles": "41",
-        "MaxCycles": "793"
-    }
-}

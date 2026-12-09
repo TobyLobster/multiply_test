@@ -5,6 +5,14 @@
 ; 8 bit x 8 bit signed multiply, 16 bit result
 ; Average cycles: 53.99
 ; 2079 bytes (+ 3 unused bytes between tables)
+;
+;! op:     signed 8x8=16
+;! in:     x = A  y = X
+;! out:    Y, A
+;! entry:  mult_8bit_signed
+;! method: tables of squares
+;! from:   [Piotr Fusik in the short lived Polish Atari disk magazine Syzygy, issue 6](http://ftp.pigwa.net/stuff/collections/atari_forever/Ziny/Syzygy/) (1999), see English version [here](https://forums.atariage.com/topic/78839-russian-multiplication/#comment-975865)
+;! notes:  8 x 8 bit *signed* multiply (16 bit result)
 
 
 * = 0x200

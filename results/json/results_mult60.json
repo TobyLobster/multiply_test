@@ -1,0 +1,15 @@
+{
+    "results": {
+        "title": "mult60",
+        "bytes": "39",
+        "AverageCycles": "527.00",
+        "MinCycles": "375",
+        "MaxCycles": "679",
+        "Inputs": "4294967296",
+        "ZeroPage": "6",
+        "ZeroPageUse": "$02-$07",
+        "Mode": "exhaustive",
+        "InitBytes": "0",
+        "Hash": "49492b111709fb35"
+    }
+}

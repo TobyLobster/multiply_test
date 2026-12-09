@@ -7,6 +7,14 @@
 ; - converted to variable length
 ;
 ; m x n byte unsigned multiply, m+n byte result
+;
+;! entry:  mult
+;! random: 10000000
+;! check:  custom
+;! method: modified shift and add
+;! from:   [Dr Jefyll](http://forum.6502.org/viewtopic.php?f=9&t=689&start=0#p19958) (2012) with modifications and generalised to mxn by TobyLobster (2023)
+;! bits:   mxn=n+m (*variable size multiply*)
+;! notes:  variable m x n byte unsigned multiply (all 16 bit x 16 bit multiplies tested)
 
 ; multiplicand
 ; +--------+--------+   +------+------+

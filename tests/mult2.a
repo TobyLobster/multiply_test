@@ -5,6 +5,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 578
 ; 33 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $04,$05  y = $02,$03
+;! out:    $04, $05, $06, $07
+;! entry:  mult
+;! method: shift and add
+;! from:   *The Merlin 128 Macro Assembler* disk (Commodore 128) by Glen Bredon (1986), via [The Fridge](http://www.ffd2.com/fridge/math/mult-div.s)
+;! notes:  optimised slightly from original
 
 
 ; acc*aux -> [acc,acc+1,ext,ext+1] (low,hi) 32 bit result

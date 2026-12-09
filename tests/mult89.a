@@ -4,6 +4,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 492.95
 ; 175 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $04,$05  y = $06,$07
+;! out:    $04, $05, $06, $07
+;! entry:  karatsuba
+;! method: karatsuba
+;! from:   [pdragon](http://forum.6502.org/viewtopic.php?p=108840#p108840) (2024)
+;! notes:  I tweaked for speed and size
 
 *   = $200
 

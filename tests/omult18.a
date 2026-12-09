@@ -8,6 +8,16 @@
 ;
 ; Average cycles: 2036.00 (for the 16 x 16 bit case)
 ; 76 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $14,$15  y = $04,$05
+;! out:    $24, $25, $26, $27
+;! entry:  mmpyu
+;! poke:   $02=$02 $03=$02
+;! method: shift and add
+;! from:   [*Microcomputing* magazine (June 1981)](https://archive.org/details/kilobaudmagazine-1981-06/page/n113/mode/2up) article by Leo J Scanlon
+;! bits:   mxn=n+m (*variable size multiply*)
+;! notes:  variable m x n byte unsigned multiply (all 16 bit x 16 bit multiplies tested)
 
 ; This subroutine multiplies two variable-length, unsigned
 ; integers. The multiplier is stored starting at location

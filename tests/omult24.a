@@ -4,6 +4,14 @@
 ; 24 bit x 24 bit unsigned multiply, 24 bit result
 ; Average cycles: 1356.94
 ; 61 bytes
+;
+;! entry:  unsigned_mul24
+;! random: 10000000
+;! check:  custom
+;! method: shift and add
+;! from:   [Neils at codebase64](https://www.codebase64.org/doku.php?id=base:24bit_multiplication_24bit_product) (2018)
+;! bits:   24x24=24
+;! notes:  24 x 24 bit unsigned multiply, *ONLY low 24 bit* result (tested over millions of random inputs, and all 16 bit inputs)
 
 
 factor1 = $02       ; 3 bytes

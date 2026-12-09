@@ -5,6 +5,15 @@
 ; 8 bit x 8 bit unsigned multiply, low 8 bit result
 ; Average cycles: 145
 ; 16 bytes
+;
+;! op:     unsigned 8x8=8
+;! in:     x = $02  y = $03
+;! out:    A
+;! entry:  multiply
+;! method: shift and add
+;! from:   [*The BBC Micro Compendium*](https://archive.org/details/BBCMicroCompendium/page/38/mode/2up) by Jeremy Ruston (1983), also [*Nightshade*](http://level7.org.uk/miscellany/nightshade-disassembly.txt) (1985) at $6121
+;! bits:   8x8=8 (*partial result, low byte only*)
+;! notes:  8 x 8 bit unsigned multiply, *ONLY low 8 bit* result
 
 * = $0200
 

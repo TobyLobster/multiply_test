@@ -5,6 +5,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 253.92
 ; 1199 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $04,$05
+;! out:    $06, $07, $08, $09
+;! entry:  mult
+;! poke:   $0b=$02 $0d=$04
+;! method: tables of squares
+;! from:   TobyLobster (2023), based on mult66.a
 
 
 inputA = $02        ; 2 bytes (a0,a1)
@@ -155,10 +163,12 @@ temp3 = *+1
 
 ; ***************************************************************************************
 ; call this once to initialise high bytes of pointers to table
+init_start
 mult_init
     lda #>sqrLow          ; high byte (#2 in this instance)
     sta lmul0+1
     lda #>sqrHigh         ; high byte (#4 in this instance)
     sta lmul1+1
     rts
+init_end
 

@@ -7,6 +7,15 @@
 ;
 ; Average cycles: 310
 ; 40 bytes
+;
+;! op:     unsigned 24x8=24 >>8
+;! in:     x = input0,input1,input2  y = $05
+;! out:    $02, $03, $04
+;! entry:  mul24x8
+;! method: shift and add
+;! from:   TobyLobster (2023)
+;! bits:   24x8=24 (*partial result, high 24 bits only*)
+;! notes:  24 x 8 bit unsigned multiply, *ONLY high 24 bit* result
 
 
 output0 = $02

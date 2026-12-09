@@ -4,6 +4,13 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 711
 ; 36 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $04,$05  y = $02,$03
+;! out:    $06, $07, $08, $09
+;! entry:  mult
+;! method: shift and add
+;! from:   [Neil Parker](https://llx.com/Neil/a2/mult.html) (2005)
 
 
 num1   = $02            ; 2 bytes

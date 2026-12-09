@@ -4,6 +4,15 @@
 ; 16 bit x 16 bit unsigned multiply, 16 bit result (low bytes)
 ; Average cycles: 575.00
 ; 43 bytes
+;
+;! op:     unsigned 16x16=16
+;! in:     x = $02,$03  y = A,X
+;! out:    $04, $05
+;! entry:  mult
+;! method: shift and add
+;! from:   [FastBasic](https://github.com/dmsc/fastbasic/blob/master/src/interp/mul.asm) BASIC interpreter for the Atari 8-bit computers (2017)
+;! bits:   16x16=16 (*partial result,low 16 bits only*)
+;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result (Note: omult6.a is faster and smaller)
 
 * = $0200
 

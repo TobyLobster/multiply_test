@@ -4,6 +4,15 @@
 ; 8 bit x 8 bit unsigned multiply, 8 bit partial result (high byte)
 ; Average cycles: 128.00
 ; 24 bytes
+;
+;! op:     unsigned 8x8=8 >>8
+;! in:     x = A  y = $03
+;! out:    A
+;! entry:  FMLTU
+;! method: shift and add
+;! from:   [*Elite* for the BBC Micro](https://www.bbcelite.com/cassette/main/subroutine/fmltu.html) (1984)
+;! bits:   8x8=8 (*partial result, high byte only*)
+;! notes:  8 x 8 bit unsigned multiply, *ONLY high 8 bit* result
 
 
 P = $02

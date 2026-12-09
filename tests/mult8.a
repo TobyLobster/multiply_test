@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 153.52
 ; 29 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = A  y = X
+;! out:    X, A
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Apple Assembly Line*, January 1986](http://www.txbobsc.com/aal/1986/aal8601.html#a5)
 
 
 multiplicand    = $02

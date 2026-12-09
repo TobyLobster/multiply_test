@@ -4,6 +4,15 @@
 ; 16 bit x 16 bit signed multiplication, 32 bit result
 ; Average cycles: 234.57
 ; 2210 bytes (including init routine)
+;
+;! op:     signed 16x16=32
+;! in:     x = $8b,$93  y = $04,$05
+;! out:    $06, $07, $08, $09
+;! entry:  multiply_16bit_signed
+;! poke:   $8c=$02 $8e=$04 $90=$06 $92=$08 $94=$02 $96=$04
+;! method: tables of squares
+;! from:   Similar to smult3, but using the faster mult86 unsigned multiply routine as a base
+;! notes:  16 x 16 bit *signed* multiply (32 bit result), tweaked slightly (based on mult86.a)
 
 ; pointers to tables of squares
 p_sqr_lo1    = $8b   ; 2 bytes
@@ -199,6 +208,7 @@ fin
 ; Once only initialisation
 ; (TODO: this could set up the pointer values in a loop to save memory
 ; it could also generate the square tables in code rather than load them)
+init_start
 init
     lda #>sqrlo
     sta p_sqr_lo2+1
@@ -214,3 +224,4 @@ init
     lda #>negsqrhi
     sta p_neg_sqr_hi+1
     rts
+init_end

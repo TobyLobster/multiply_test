@@ -3,6 +3,13 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 1231
 ; 36 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $06,$07
+;! out:    $02, $03, $04, $05
+;! entry:  MUL
+;! method: shift and add
+;! from:   [Acornsoft LISP](https://stardot.org.uk/forums/viewtopic.php?p=395940#p395940) (1982)
 
 * = $0200
 

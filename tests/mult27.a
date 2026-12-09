@@ -5,6 +5,14 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 46.49
 ; 1312 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = A  y = X
+;! out:    $02, A
+;! entry:  mult
+;! method: tables of squares
+;! from:   [H2Obsession](https://sites.google.com/site/h2obsession/programming/6502) (2013)
+;! notes:  slightly tweaked
 
 temp = $02
 

@@ -9,6 +9,13 @@
 ; Error 0: 43681
 ; Error 1: 17148
 ; Root-mean-square deviation: 147.83 (smaller is better)
+;
+;! entry:  mult
+;! check:  custom
+;! method: tables of squares
+;! from:   mult13 reduced to return high byte only by TobyLobster (2023)
+;! bits:   8x8=8 (*partial result, high byte only*)
+;! notes:  8 x 8 bit unsigned multiply, *ONLY approximate high 8 bit* result
 
 temp_m2   = $02
 

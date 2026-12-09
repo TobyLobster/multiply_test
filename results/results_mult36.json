@@ -1,9 +1,0 @@
-{
-    "results": {
-        "title": "mult36",
-        "bytes": "55",
-        "AverageCycles": "957.01",
-        "MinCycles": "711",
-        "MaxCycles": "1236"
-    }
-}

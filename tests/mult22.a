@@ -5,6 +5,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 74.48
 ; 562 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = A  y = X
+;! out:    $03, A
+;! entry:  mult
+;! method: tables of squares
+;! from:   [Niels Möller](https://www.lysator.liu.se/~nisse/misc/6502-mul.html) (2015)
 
 
 min         = $02

@@ -4,6 +4,15 @@
 ; 16 bit x 16 bit unsigned multiply, 16 bit result
 ; Average cycles: 138.35
 ; 2144 bytes
+;
+;! op:     unsigned 16x16=16
+;! in:     x = $04,$05  y = $02,$03
+;! out:    $06, $07
+;! entry:  mult
+;! method: tables of squares
+;! from:   [Colin Leroy-Mira](https://github.com/TobyLobster/multiply_test/pull/8) (2025)
+;! bits:   16x16=16 (*partial result, low 16 bits only*)
+;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result
 
 
 inputA = $02        ; 2 bytes (a0,a1)

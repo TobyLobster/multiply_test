@@ -1,0 +1,83 @@
+; xmult3.a
+; from 'BBC Micro Machine Code Portfolio' by Bruce Smith: https://archive.org/details/bbc-micro-machine-code-portfolio/page/91/mode/2up
+
+* = $0200
+
+first   = $02
+second  = $12
+totlen  = $22
+count   = $23
+buffer  = $1000
+addr    = $44
+
+mb_mult
+    lda second
+    sec
+    sbc #1
+    sta second
+    lda second+1
+    sbc #0
+    sta second+1
+    lda first
+    sec
+    sbc #1
+    sta first
+    lda first+1
+    sbc #0
+    sta first+1
+    lda totlen
+    beq finished
+    sta count
+    lda #0
+    asl count
+    rol
+    asl count
+    rol
+    asl count
+    rol
+    sta count+1
+    inc count
+    bne over
+    inc count+1
+over
+    ldx totlen
+    lda #0
+save_loop
+    sta buffer-1,x
+    dex
+    bne save_loop
+    clc
+loop
+    ldx totlen
+rotate_loop
+    ror buffer-1,x
+    dex
+    bne rotate_loop
+    ldy totlen
+rotate_save
+    lda (first),y
+    ror
+    sta (first),y
+    dey
+    bne rotate_save
+    bcc no_add
+    ldy #1
+    ldx totlen
+    clc
+add_loop
+    lda (second),y
+    adc buffer-1,y
+    sta buffer-1,y
+    iny
+    dex
+    bne add_loop
+no_add
+    dec count
+    bne loop
+    ldx count+1
+    beq finished
+    dex
+    stx count+1
+    jmp loop
+finished
+    rts

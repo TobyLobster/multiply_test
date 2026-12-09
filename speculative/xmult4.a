@@ -1,0 +1,44 @@
+; xmult4.a
+; from 'People's Computers November-December 1977: Vol 6 Issue 3' https://archive.org/details/sim_recreational-computing_november-december-1977_6_3/page/12/mode/2up
+
+* = $0200
+
+multp = $02
+multc = $03
+partl = $04
+hiord = $05
+
+multiply
+    lda #0
+    sta partl
+    sta hiord
+
+    ldx #8
+    cld
+    clc
+loop1
+    asl hiord
+    asl partl
+    bcs dbl
+loop2
+    asl multp
+    bcs mult
+cont
+    dex
+    bne loop1
+    jmp end
+
+mult
+    clc
+    lda partl
+    adc multc
+    sta partl
+    jmp cont
+
+dbl
+    inc hiord
+;    clc
+    jmp loop2
+
+end
+    rts

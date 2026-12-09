@@ -5,6 +5,14 @@
 ; 24 bit x 24 bit unsigned multiply
 ; Average cycles: 2169.00
 ; 48 bytes
+;
+;! entry:  multiply24x24
+;! random: 10000000
+;! check:  custom
+;! method: shift and add
+;! from:   [*Graphics Extension ROM*](http://www.computinghistory.org.uk/det/18670/Graphics%20Extension%20ROM%20for%20the%20BBC%20Microcomputer/) by Acornsoft (1985) at $beb5
+;! bits:   24x24=48
+;! notes:  24 x 24 bit unsigned multiply, 48 bit result (tested over millions of random inputs, and all 16 bit inputs)
 
 
 gxrTempSort1 = $02

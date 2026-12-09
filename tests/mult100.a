@@ -1,0 +1,199 @@
+; mult100.a
+; Author: Repose
+; 16 x 16 bit unsigned multiply, 32 bit result.
+; Compressed single-square table with parity correction
+; Repose implementation of established arithmetic identities; no claim of priority for the mathematical identity.
+;
+; Input (each byte provided ONCE; little endian): x0=$10, x1=$11, y0=$12, y1=$13
+; Output (little endian): z0=$14, z1=$15, z2=$16, z3=$17
+; Clobbers: A, X, Y, N/V/Z/C and private ZP listed below; inputs need not survive.
+; D=0 on entry, normal JSR/RTS, no interrupt-time sharing.
+; No self-modifying code; tables and instructions may reside in ROM.
+; Extra stack scratch: 1 byte(s), excluding caller return address.
+; Image load: $0200; multiplication entry: $0400.
+; No initialization required.
+; Timing includes final RTS; excludes caller JSR, input binding and one-time init.
+; Observed min/max: 264 / 350 cycles.
+; Average cycles: 304.077943097 (algebraic mean, sampled correctness).
+; Exact rational mean: 653002410519/2147483648
+; Code bytes (excl init): 223; data bytes: 512; total: 735.
+; One-time init bytes (excluded): 0; full assembled image: 735 bytes.
+; ZP bytes (unique input/output/scratch): 12; $10, $11, $12, $13, $14, $15, $16, $17, $28, $29, $2a, $2b.
+; No executable code in ZP. All instructions documented NMOS 6502.
+; Reassembled image replay: 1,001,521 cases, zero arithmetic mismatches.
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $10,$11  y = $12,$13
+;! out:    $14, $15, $16, $17
+;! entry:  umult
+;! poke:   D=0
+;! method: tables of squares
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! notes:  Compressed single-square table with parity correction
+x0 = $10
+x1 = $11
+y0 = $12
+y1 = $13
+z0 = $14
+z1 = $15
+z2 = $16
+z3 = $17
+w28 = $28
+w29 = $29
+w2a = $2a
+w2b = $2b
+* = $0200
+data_start
+tables
+    !for i,0,255 {
+        !byte <(i*i)
+    }
+    !for i,0,255 {
+        !byte >(i*i)
+    }
+data_end
+* = $0400
+code_start
+umult16
+umult
+    lda x1
+    clc
+    adc y0
+    ror
+    tay
+    php
+    sec
+    sbc y0
+    bcs L2011
+    eor #$ff
+    adc #$01
+L2011
+    tax
+    sec
+    lda tables+$0000,y
+    sbc tables+$0000,x
+    sta w2a
+    lda tables+$0100,y
+    sbc tables+$0100,x
+    plp
+    bcc L202f
+    tax
+    lda w2a
+    clc
+    adc y0
+    sta w2a
+    txa
+    adc #$00
+L202f
+    sta w2b
+    lda x1
+    clc
+    adc y1
+    ror
+    tay
+    php
+    sec
+    sbc y1
+    bcs L2042
+    eor #$ff
+    adc #$01
+L2042
+    tax
+    sec
+    lda tables+$0000,y
+    sbc tables+$0000,x
+    sta z2
+    lda tables+$0100,y
+    sbc tables+$0100,x
+    plp
+    bcc L2060
+    tax
+    lda z2
+    clc
+    adc y1
+    sta z2
+    txa
+    adc #$00
+L2060
+    sta z3
+    lda x0
+    clc
+    adc y1
+    ror
+    tay
+    php
+    sec
+    sbc y1
+    bcs L2073
+    eor #$ff
+    adc #$01
+L2073
+    tax
+    sec
+    lda tables+$0000,y
+    sbc tables+$0000,x
+    sta w28
+    lda tables+$0100,y
+    sbc tables+$0100,x
+    plp
+    bcc L2091
+    tax
+    lda w28
+    clc
+    adc y1
+    sta w28
+    txa
+    adc #$00
+L2091
+    sta w29
+    lda x0
+    clc
+    adc y0
+    ror
+    tay
+    php
+    sec
+    sbc y0
+    bcs L20a4
+    eor #$ff
+    adc #$01
+L20a4
+    tax
+    sec
+    lda tables+$0000,y
+    sbc tables+$0000,x
+    sta z0
+    lda tables+$0100,y
+    sbc tables+$0100,x
+    plp
+    bcc L20c2
+    tax
+    lda z0
+    clc
+    adc y0
+    sta z0
+    txa
+    adc #$00
+L20c2
+    clc
+    adc w28
+    tay
+    lda w29
+    adc w2b
+    tax
+    bcc L20d0
+    inc z3
+    clc
+L20d0
+    tya
+    adc w2a
+    sta z1
+    txa
+    adc z2
+    sta z2
+    bcc L20de
+    inc z3
+L20de
+    rts
+code_end
+

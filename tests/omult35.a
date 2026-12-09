@@ -1,0 +1,297 @@
+; omult35.a
+; Author: Repose
+; 24 x 24 bit unsigned multiply, 48 bit result.
+; Fused 24-bit quarter-square rows; two high-plane pointers replaced by patched absolute-Y loads; Firemonger/Repose lineage
+; Firemonger fused-row lineage; Repose adaptation and carry-transfer improvements from OptiSearch.
+;
+; Input (each byte provided ONCE; little endian): x0=$20, x1=$28, x2=$30, y0=A, y1=X, y2=Y
+; Output (little endian): z0=$22, z1=$26, z2=$2e, z3=Y, z4=A, z5=X
+; Clobbers: A, X, Y, N/V/Z/C and private ZP listed below; inputs need not survive.
+; D=0 on entry, normal JSR/RTS, no interrupt-time sharing.
+; Writable code required (self-modifying operands); not reentrant.
+; Extra stack scratch: 0 byte(s), excluding caller return address.
+; Image load: $0200; multiplication entry: $0a46.
+; Call init at $0b50 once before first use (44 cycles, includes RTS).
+; Timing includes final RTS; excludes caller JSR, input binding and one-time init.
+; Observed min/max: 363 / 455 cycles.
+; Average cycles: 395.314386000 (sampled).
+; Full-width mean is a 1,000,000-pair estimate, not an exact proof.
+; Code bytes (excl init): 336; data bytes: 2048; total: 2384.
+; One-time init bytes (excluded): 29; full assembled image: 2413 bytes.
+; ZP bytes (unique input/output/scratch): 20; $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2a, $2b, $2c, $2d, $2e, $2f, $30, $31, $32, $33.
+; No executable code in ZP. All instructions documented NMOS 6502.
+; Reassembled image replay: 1,003,025 cases, zero arithmetic mismatches.
+;
+;! op:     unsigned 24x24=48
+;! in:     x = $20,$28,$30  y = A,X,Y
+;! out:    $22, $26, $2e, Y, A, X
+;! entry:  umult
+;! poke:   D=0 $21=$02 $23=$06 $25=$04 $27=$08 $29=$02 $2b=$06 $2d=$04 $2f=$08 $31=$02 $33=$06
+;! random: 10000000
+;! method: tables of squares
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! notes:  Fused 24-bit quarter-square rows; two high-plane pointers replaced by patched absolute-Y loads; Firemonger/Repose lineage
+x0 = $20
+x1 = $28
+x2 = $30
+; y0 in A
+; y1 in X
+; y2 in Y
+z0 = $22
+z1 = $26
+z2 = $2e
+; z3 in Y
+; z4 in A
+; z5 in X
+p0 = $20
+p1 = $22
+p2 = $24
+p3 = $26
+p4 = $28
+p5 = $2a
+p6 = $2c
+p7 = $2e
+p8 = $30
+p9 = $32
+* = $0200
+data_start
+BIAS = 202
+sl
+    !for i,0,511 {
+        !byte <((i*i)/4+BIAS*(i&1))
+    }
+sh
+    !for i,0,511 {
+        !byte >((i*i)/4+BIAS*(i&1))
+    }
+nl
+    !for i,0,511 {
+        !byte 255-(<(((255-i)*(255-i))/4+BIAS*((255-i)&1)))
+    }
+nh
+    !for i,0,511 {
+        !byte 255-(>(((255-i)*(255-i))/4+BIAS*((255-i)&1)))
+    }
+data_end
+code_start
+c0_1:
+        clc
+        adc (p5),y
+        sta v21+1
+        lda #1
+        adc (p6),y
+        adc (p7),y
+        adc (p8),y
+        bcs near1
+        jmp h0_2
+near1:
+c0_2:
+        clc
+        adc (p9),y
+        sta v22+1
+        lda #1
+patch10_0:
+        adc sh,y
+        bcs near2
+        jmp t0_2
+near2:
+c1_1:
+        clc
+        adc (p5),y
+        sta v11+1
+        lda #1
+        adc (p6),y
+        adc (p7),y
+        adc (p8),y
+        bcs near3
+        jmp h1_2
+near3:
+c1_2:
+        clc
+        adc (p9),y
+        sta v12+1
+        lda #1
+patch10_1:
+        adc sh,y
+        bcs near4
+        jmp t1_2
+near4:
+umult24
+umult
+        sta y0_slot
+        stx y1_slot
+        lda x0
+        sta p2
+        eor #$ff
+        sta p1
+        sta p3
+        lda x1
+        sta p6
+        eor #$ff
+        sta p5
+        sta p7
+        lda x2
+        sta patch10_0+1
+        sta patch10_1+1
+        sta patch10_2+1
+        sta patch10_3+1
+        sta patch10_4+1
+        sta patch10_5+1
+        eor #$ff
+        sta p9
+        sta patch11_0+1
+        sta patch11_1+1
+        sta patch11_2+1
+prepared_operands:
+        sec
+row0:
+        lda (p0),y
+        adc (p1),y
+        sta v20+1
+        lda (p2),y
+        adc (p3),y
+        adc (p4),y
+        bcc near5
+        jmp c0_1
+near5:
+h0_1:
+        adc (p5),y
+        sta v21+1
+        lda (p6),y
+t0_1:
+        adc (p7),y
+        adc (p8),y
+        bcc near6
+        jmp c0_2
+near6:
+h0_2:
+        adc (p9),y
+        sta v22+1
+patch10_2:
+        lda sh,y
+t0_2:
+patch11_0:
+        adc nh,y
+        tax
+y1_slot=*+1
+        ldy #0
+row1:
+        lda (p0),y
+        adc (p1),y
+        sta v10+1
+        lda (p2),y
+        adc (p3),y
+        adc (p4),y
+        bcc near7
+        jmp c1_1
+near7:
+h1_1:
+        adc (p5),y
+        sta v11+1
+        lda (p6),y
+t1_1:
+        adc (p7),y
+        adc (p8),y
+        bcc near8
+        jmp c1_2
+near8:
+h1_2:
+        adc (p9),y
+        sta v12+1
+patch10_3:
+        lda sh,y
+t1_2:
+patch11_1:
+        adc nh,y
+        sta v13+1
+y0_slot=*+1
+        ldy #0
+row2:
+        lda (p0),y
+        adc (p1),y
+        sta z0
+        lda (p2),y
+        adc (p3),y
+        adc (p4),y
+        bcs c2_1
+h2_1:
+        adc (p5),y
+        sta v01+1
+        lda (p6),y
+t2_1:
+        adc (p7),y
+        adc (p8),y
+        bcs c2_2
+h2_2:
+        adc (p9),y
+        sta v02+1
+patch10_4:
+        lda sh,y
+t2_2:
+patch11_2:
+        adc nh,y
+        tay
+summation:
+; Original row top <= $FE; retain it in Y for the merge.
+        clc
+v01: lda #0
+v10: adc #0
+        sta z1
+v02: lda #0
+v11: adc #0
+        bcc column2
+        iny                 ; One carry cannot wrap the original top.
+        clc
+column2:
+v20: adc #0
+        sta z2
+        tya
+v12: adc #0
+        bcc column3
+        clc
+        inc v13+1
+column3:
+v21: adc #0
+        tay
+v13: lda #0
+v22: adc #0
+        bcs final
+        rts
+final: inx
+        rts
+c2_1:
+        clc
+        adc (p5),y
+        sta v01+1
+        lda #1
+        adc (p6),y
+        adc (p7),y
+        adc (p8),y
+        bcc h2_2
+c2_2:
+        clc
+        adc (p9),y
+        sta v02+1
+        lda #1
+patch10_5:
+        adc sh,y
+        bcc t2_2
+code_end
+init_start
+init
+    lda #>sl
+    sta p0+1
+    sta p4+1
+    sta p8+1
+    lda #>nl
+    sta p1+1
+    sta p5+1
+    sta p9+1
+    lda #>sh
+    sta p2+1
+    sta p6+1
+    lda #>nh
+    sta p3+1
+    sta p7+1
+    rts
+init_end

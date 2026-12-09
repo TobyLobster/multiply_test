@@ -1,0 +1,15 @@
+{
+    "results": {
+        "title": "smult15",
+        "bytes": "1330",
+        "AverageCycles": "52.49",
+        "MinCycles": "50",
+        "MaxCycles": "55",
+        "Inputs": "65536",
+        "ZeroPage": "5",
+        "ZeroPageUse": "$10, $20-$23",
+        "Mode": "exhaustive",
+        "InitBytes": "9",
+        "Hash": "0566721eeb580066"
+    }
+}

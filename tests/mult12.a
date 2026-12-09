@@ -5,6 +5,14 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 108.64
 ; 71 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $02  y = X
+;! out:    $02, A
+;! entry:  mult
+;! method: shift and add
+;! from:   [djmips at codebase64](https://www.codebase64.org/doku.php?id=base:8bit_multiplication_16bit_product_fast_no_tables) (2020)
+;! notes:  slightly tweaked
 
 
 mul1 = $02

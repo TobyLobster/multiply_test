@@ -19,6 +19,13 @@
 ; Error 1: 2
 ;
 ; Root-mean-square deviation: 292.66 (smaller is better)
+;
+;! entry:  FMLTU
+;! check:  custom
+;! method: logarithms
+;! from:   [*Elite*, BBC Master version](https://www.bbcelite.com/master/main/subroutine/fmltu.html) (1986) and [APPLE II *Elite*](https://6502disassembly.com/a2-elite/Elite.html#SymFMLTU) (1985)
+;! bits:   8x8=8 (*partial result, approx high byte*)
+;! notes:  8 x 8 bit unsigned multiply, 8 bit high byte *approximate* result
 
 
 * = $0200

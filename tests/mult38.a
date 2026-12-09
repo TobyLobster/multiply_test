@@ -5,6 +5,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 97.00
 ; 1345 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = X  y = Y
+;! out:    $04, A
+;! entry:  Multiply8x8
+;! method: four bit multiply
+;! from:   [*Aviator* (BBC Micro)](https://aviator.bbcelite.com/source/main/subroutine/multiply8x8.html) (1983)
 
 
 T = $02

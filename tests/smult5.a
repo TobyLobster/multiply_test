@@ -4,6 +4,14 @@
 ; 8 bit x 8 bit signed multiply, 16 bit result
 ; Average cycles: 180.50
 ; 35 bytes
+;
+;! op:     signed 8x8=16
+;! in:     x = $02  y = $03
+;! out:    $03, A
+;! entry:  smult
+;! method: shift and add
+;! from:   mult9 converted to signed multiply by TobyLobster (2022)
+;! notes:  8 x 8 bit *signed* multiply (16 bit result) based on the unsigned mult9
 
 
 aux = $02

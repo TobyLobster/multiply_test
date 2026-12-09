@@ -25,6 +25,13 @@
 ;
 ; Average cycles: 492.96
 ; 196 bytes
+;
+;! entry:  multiply_double_by_double
+;! check:  custom
+;! method: shift and add
+;! from:   [*The Sentinel* for the BBC Micro](http://level7.org.uk/miscellany/the-sentinel-disassembly.txt) (1988)
+;! bits:   16x16=16 (approximate 2 high bytes only)
+;! notes:  16 x 16 bit *signed/sign-magnitude* multiply, 16 bit signed *approximate* result
 
 
 double_x_low        = $02

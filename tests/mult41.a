@@ -4,6 +4,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 350
 ; 1149 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $04,$05  y = $02,$03
+;! out:    $06, $07, $08, $09
+;! entry:  mult
+;! method: tables of squares
+;! from:   mult13 combined into a 16 bit multiply by TobyLobster (2022)
+;! notes:  I use mult13 and combine to make 16x16
 
 inputA = $02        ; 2 bytes (a0,a1)
 inputB = $04        ; 2 bytes (b0,b1)

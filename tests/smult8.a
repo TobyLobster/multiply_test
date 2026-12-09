@@ -5,6 +5,15 @@
 ; 8 bit x 8 bit signed multiplication, 16 bit result
 ; Average cycles: 62.99
 ; 1068 bytes
+;
+;! op:     signed 8x8=16
+;! in:     x = X  y = Y
+;! out:    $0a, A
+;! entry:  mult
+;! poke:   $07=$02 $09=$04
+;! method: tables of squares
+;! from:   mult65 converted to signed multiply by TobyLobster (2022)
+;! notes:  8 x 8 bit *signed* multiply (16 bit result) based on the unsigned mult65
 
 
 * = $0200

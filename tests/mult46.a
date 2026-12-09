@@ -4,6 +4,13 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 655.00
 ; 40 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $06,$07
+;! out:    $02, $03, $04, $05
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Apple Programmers Handbook*](https://archive.org/details/sams-apple-programmers-handbook/page/220/mode/2up?q=multiply) by Paul Irwin (1984)
 
 
 result = $02    ; 4 bytes

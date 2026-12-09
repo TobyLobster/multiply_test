@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 93.55
 ; 834 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = A  y = X
+;! out:    $04, $05
+;! entry:  mult
+;! method: tables of squares
+;! from:   [yerricde at everything2](https://everything2.com/user/yerricde/writeups/Fast+6502+multiplication) (2001)
 
 
 mul_factor_a   = $02

@@ -5,6 +5,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 1358.00
 ; 86 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $00,$01  y = $02,$03
+;! out:    $09, $0a, $0b, $0c
+;! entry:  bmply
+;! method: shift and add
+;! from:   *Mikroprozessoren 6502, 6800, 8080, Z80, 9900* by Harald Schumny (1983)
+;! notes:  *bug fixed*
 
 mkdl = $00
 mkdh = $01

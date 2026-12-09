@@ -6,6 +6,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 703
 ; 43 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = Y,X
+;! out:    $02, $03, $04, $05
+;! entry:  mult16x
+;! method: shift and add
+;! from:   [Micro 6502 Journal Issue 31, Dec 1980, p71-74](https://archive.org/details/micro-6502-journal-31/page/n73/mode/2up) by Brooke Boering, with 8x16 multiply 'shortcut' removed
+;! notes:  version of mult48 with 8x16 multiply 'shortcut' removed
 
 
 * = $0200

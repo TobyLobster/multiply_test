@@ -4,6 +4,13 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 946.52
 ; 65 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $04,$05
+;! out:    $08, $09, $0a, $0b
+;! entry:  mulshf
+;! method: shift and add
+;! from:   [*Machine Language Routines for the Commodore 64 and 128*](https://archive.org/details/Compute_s_Machine_Language_Routines_for_the_Commodore_64_and_128/page/363/mode/2up*) by Todd D Heimarck and Patrick Parrish (1987)
 
 * = $0200
 

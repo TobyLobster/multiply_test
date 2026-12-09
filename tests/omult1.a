@@ -6,6 +6,15 @@
 ; 16 bit x 16 bit unsigned multiply, lower 16 bit result
 ; Average cycles: 649.00
 ; 33 bytes
+;
+;! op:     unsigned 16x16=16
+;! in:     x = $04,$05  y = $02,$03
+;! out:    Y, X
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Programming the 65816*](https://archive.org/details/0893037893ProgrammingThe65816/page/n295/mode/2up?q=multiply) by David Eyes (1986)
+;! bits:   16x16=16 (*partial result,low 16 bits only*)
+;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result  (Note: omult16.a is faster at same size)
 
 
 mcand1 = $02

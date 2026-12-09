@@ -5,6 +5,13 @@
 ; 16 bit x 16 bit unsigned multiply, 16 bit result (or carry set if overflow occurs)
 ; Average cycles: 153.46
 ; 38 bytes
+;
+;! entry:  mult
+;! check:  custom
+;! method: shift and add
+;! from:   [The Commodore 64 BASIC/KERNAL ROM](https://github.com/mist64/c64ref/blob/master/Source/c64disasm/c64disasm_en.txt) at $b357 and [Applesoft II BASIC](https://6502disassembly.com/a2-rom/Applesoft.html) at $e2b8
+;! bits:   16x16=16 (*low 16 bit result*, or carry set if overflow occurs)
+;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result (or carry set on overflow)
 
 
 * = $0200

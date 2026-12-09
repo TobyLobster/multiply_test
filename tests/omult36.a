@@ -1,0 +1,253 @@
+;! op:     unsigned 32x32=64
+;! in:     x = $10,$18,$20,$28  y = $30,$31,$32,$33
+;! out:    $34, $35, $36, $37, $38, $39, $3a, $3b
+;! entry:  umul32
+;! init:   umul32_init
+;! random: 10000000
+;! method: tables of squares
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119780#p119780)
+;! notes:
+
+; Usage
+; 1. Reserve $8500..$8ec5 for tables and $10..$3b for the documented ZP layout, or relocate both consistently.
+; 2. Call umul32_init once after loading the program. It installs fixed pointer high bytes and generates every table.
+; 3. Store the little-endian operands in x0..x3 and y0..y3.
+; 4. Ensure decimal mode is clear, then JSR umul32.
+; 5. Read the little-endian 64-bit product from z0..z7. A, X, Y, and flags are clobbered.
+
+; Round-1124 unsigned 32x32=64 multiply for NMOS 6502, ACME syntax.
+; Call umul32_init once, then put x/y in the ZP bytes and call umul32.
+x0=$10 : p_sqr_hi_0=$12 : p_bneg_lo_0=$14 : p_bneg_hi_0=$16
+x1=$18 : p_sqr_hi_1=$1a : p_bneg_lo_1=$1c : p_bneg_hi_1=$1e
+x2=$20 : p_sqr_hi_2=$22 : p_bneg_lo_2=$24 : p_bneg_hi_2=$26
+x3=$28 : p_sqr_hi_3=$2a : p_bneg_lo_3=$2c : p_bneg_hi_3=$2e
+y0=$30 : y1=$31 : y2=$32 : y3=$33
+z0=$34 : z1=$35 : z2=$36 : z3=$37
+z4=$38 : z5=$39 : z6=$3a : z7=$3b
+sqrlo=$8500 : sqrhi=$8700
+bnegsqrlo=$8900 : bnegsqrhi=$8b00
+identity=$8d00 : correction_final=$8ebf
+*=$0200
+; Add one peer byte while preserving T=A+C+255*X.
+!macro add_count .pointer {
+    adc (.pointer),y
+    bcc +
+    inx
++
+}
+cold_c1_t1: inx : bne c1_t1_done
+cold_c2_t0: inx : bne c2_t0_done
+cold_c2_t1: inx : bne c2_t1_done
+umul32:
+    ; Bind all four multiplier bytes into their pointer sets.
+    lda x0 : sta p_sqr_hi_0 : eor #$ff : sta p_bneg_lo_0 : sta p_bneg_hi_0
+    lda x1 : sta p_sqr_hi_1 : eor #$ff : sta p_bneg_lo_1 : sta p_bneg_hi_1
+    lda x2 : sta p_sqr_hi_2 : eor #$ff : sta p_bneg_lo_2 : sta p_bneg_hi_2
+    lda x3 : sta p_sqr_hi_3 : eor #$ff : sta p_bneg_lo_3 : sta p_bneg_hi_3
+    ; z0
+    ldy y0
+    clc
+    lda (x0),y
+    adc (p_bneg_lo_0),y
+    sta z0
+    ; z1: one high partial contributes one $40 bias.
+    ldx #0
+    lda (p_sqr_hi_0),y
+    adc (p_bneg_hi_0),y
+    bcs cold_c1_t1
+c1_t1_done:
+    +add_count x1
+    +add_count p_bneg_lo_1
+    ldy y1
+    +add_count x0
+    +add_count p_bneg_lo_0
+    sbc identity+$3f,x
+    sta z1
+    ; z2
+    txa
+    ldx #0
+    adc (p_sqr_hi_0),y
+    bcs cold_c2_t0
+c2_t0_done:
+    adc (p_bneg_hi_0),y
+    bcs cold_c2_t1
+c2_t1_done:
+    +add_count x1
+    +add_count p_bneg_lo_1
+    ldy y2
+    +add_count x0
+    +add_count p_bneg_lo_0
+    ldy y0
+    +add_count p_sqr_hi_1
+    +add_count p_bneg_hi_1
+    +add_count x2
+    +add_count p_bneg_lo_2
+    sbc identity+$80,x
+    sta z2
+    ; z3
+    txa
+    ldx #0
+    +add_count x3
+    +add_count p_bneg_lo_3
+    +add_count p_sqr_hi_2
+    +add_count p_bneg_hi_2
+    ldy y3
+    +add_count x0
+    +add_count p_bneg_lo_0
+    ldy y1
+    +add_count p_sqr_hi_1
+    +add_count p_bneg_hi_1
+    +add_count x2
+    +add_count p_bneg_lo_2
+    ldy y2
+    +add_count p_sqr_hi_0
+    +add_count p_bneg_hi_0
+    +add_count x1
+    +add_count p_bneg_lo_1
+    sbc identity+$c0,x
+    sta z3
+    ; z4: the full $100 bias is represented in the following correction state.
+    txa
+    ldx #0
+    +add_count p_sqr_hi_1
+    +add_count p_bneg_hi_1
+    +add_count x2
+    +add_count p_bneg_lo_2
+    ldy y3
+    +add_count x1
+    +add_count p_bneg_lo_1
+    +add_count p_sqr_hi_0
+    +add_count p_bneg_hi_0
+    ldy y0
+    +add_count p_sqr_hi_3
+    +add_count p_bneg_hi_3
+    ldy y1
+    +add_count x3
+    +add_count p_bneg_lo_3
+    +add_count p_sqr_hi_2
+    +add_count p_bneg_hi_2
+    sbc identity+$00,x
+    sta z4
+    ; z5: $c1 repairs the carry representation left by column 4's $100 bias.
+    txa
+    ldx #0
+    adc (p_sqr_hi_3),y
+    bcs cold_c5_t0
+c5_t0_done:
+    adc (p_bneg_hi_3),y
+    bcs cold_c5_t1
+c5_t1_done:
+    ldy y3
+    adc (p_sqr_hi_1),y
+    bcs cold_c5_t2
+c5_t2_done:
+    +add_count p_bneg_hi_1
+    +add_count x2
+    +add_count p_bneg_lo_2
+    ldy y2
+    +add_count x3
+    +add_count p_bneg_lo_3
+    +add_count p_sqr_hi_2
+    +add_count p_bneg_hi_2
+    sbc identity+$c1,x
+    sta z5
+    ; z6: seed at $bf to fold the final $40 bias.
+    txa
+    ldx #$bf
+    adc (p_sqr_hi_3),y
+    bcs cold_c6_t0
+c6_t0_done:
+    adc (p_bneg_hi_3),y
+    bcs cold_c6_t1
+c6_t1_done:
+    ldy y3
+    adc (p_sqr_hi_2),y
+    bcs cold_c6_t2
+c6_t2_done:
+    +add_count p_bneg_hi_2
+    +add_count x3
+    +add_count p_bneg_lo_3
+    sbc correction_final-$bf,x
+    sta z6
+    ; z7: the $bf base and final biased high pair cancel directly.
+    txa
+    adc (p_sqr_hi_3),y
+    clc
+    adc (p_bneg_hi_3),y
+    sta z7
+    rts
+cold_c5_t0: inx : bne c5_t0_done
+cold_c5_t1: inx : bne c5_t1_done
+cold_c5_t2: inx : bne c5_t2_done
+cold_c6_t0: inx : bne c6_t0_done
+cold_c6_t1: inx : bne c6_t1_done
+cold_c6_t2: inx : bne c6_t2_done
+; Build q(n)=floor(n*n/4) for one 256-entry page. State persists so the
+; second invocation continues at n=256.
+!macro make_square_page .lo_page, .hi_page {
+    ldx #0
+-   lda table_q_lo : sta .lo_page,x
+    lda table_q_hi : sta .hi_page,x
+    txa
+    and #1
+    beq +
+    inc table_d_lo
+    bne +
+    inc table_d_hi
++   clc
+    lda table_q_lo : adc table_d_lo : sta table_q_lo
+    lda table_q_hi : adc table_d_hi : sta table_q_hi
+    inx
+    bne -
+}
+init_start
+umul32_init:
+    ; Fixed pointer page bytes.
+    lda #>sqrlo
+    sta x0+1 : sta x1+1 : sta x2+1 : sta x3+1
+    lda #>sqrhi
+    sta p_sqr_hi_0+1 : sta p_sqr_hi_1+1 : sta p_sqr_hi_2+1 : sta p_sqr_hi_3+1
+    lda #>bnegsqrlo
+    sta p_bneg_lo_0+1 : sta p_bneg_lo_1+1 : sta p_bneg_lo_2+1 : sta p_bneg_lo_3+1
+    lda #>bnegsqrhi
+    sta p_bneg_hi_0+1 : sta p_bneg_hi_1+1 : sta p_bneg_hi_2+1 : sta p_bneg_hi_3+1
+    ; q(n+1)-q(n)=floor((n+1)/2).
+    lda #0
+    sta table_q_lo : sta table_q_hi : sta table_d_lo : sta table_d_hi
+    +make_square_page sqrlo, sqrhi
+    +make_square_page sqrlo+$100, sqrhi+$100
+    ; G(i)=$4000-q(255-i), indices 0..255.
+    ldx #0
+    ldy #$ff
+-   sec
+    lda #0 : sbc sqrlo,y : sta bnegsqrlo,x
+    lda #$40 : sbc sqrhi,y : sta bnegsqrhi,x
+    dey
+    inx
+    bne -
+    ; G(i), indices 256..511, using q(1)..q(256).
+    ldx #0
+-   sec
+    lda #0 : sbc sqrlo+1,x : sta bnegsqrlo+$100,x
+    lda #$40 : sbc sqrhi+1,x : sta bnegsqrhi+$100,x
+    inx
+    bne -
+    ; Identity and the aligned final correction table.
+    ldx #0
+-   txa
+    sta identity,x
+    inx
+    bne -
+    ldx #6
+-   txa
+    ora #$80
+    sta correction_final,x
+    dex
+    bpl -
+    rts
+; Init-only state in ordinary memory; no extra ZP is required.
+table_q_lo: !byte 0
+table_q_hi: !byte 0
+table_d_lo: !byte 0
+table_d_hi: !byte 0
+init_end

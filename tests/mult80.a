@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 110.00
 ; 325 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = X  y = Y
+;! out:    $02, $03
+;! entry:  mult88f
+;! method: four bit multiply
+;! from:   [Kakemoms at *Denial, the Commodore Vic 20 Forum*](http://sleepingelephant.com/ipw-web/bulletin/bb/viewtopic.php?p=82071#p82071) (2015)
 
 prodlo = $02
 prodhi = $03

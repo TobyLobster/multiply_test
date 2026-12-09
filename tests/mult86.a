@@ -4,6 +4,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 187.07
 ; 2170 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $04,$05  y = $8b,$93
+;! out:    $06, Y, A, $09
+;! entry:  umult16
+;! poke:   $8c=$02 $8e=$04 $90=$06 $92=$08 $94=$02 $96=$04
+;! method: tables of squares
+;! from:   [Repose at 6502.org](http://forum.6502.org/viewtopic.php?p=106519#p106519) (2024), based on mult15
 
 
 ; How to use:
@@ -158,6 +166,7 @@ fin
 ; Once only initialisation
 ; this could set up the pointer values in a loop to save memory
 ; it could also generate the square tables in code rather than load them
+init_start
 init
     lda #>sqrlo
     sta p_sqr_lo2+1
@@ -173,3 +182,4 @@ init
     lda #>negsqrhi
     sta p_neg_sqr_hi+1
     rts
+init_end

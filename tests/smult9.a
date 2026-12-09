@@ -30,6 +30,13 @@
 ;
 ; --------> shift ->
 ;
+;! op:     signed 16x16=32
+;! in:     x = $02,$03  y = $04,$05
+;! out:    $06, $07, $08, $09
+;! entry:  mult
+;! method: modified shift and add
+;! from:   [Dr Jefyll](http://forum.6502.org/viewtopic.php?f=9&t=689&start=0#p19958) (2012) with modifications by TobyLobster (2023)
+;! notes:  16 x 16 bit *signed* multiply (32 bit result) based on the unsigned mult60
 
 
 ; 16 bit x 16 bit signed multiply, 32 bit result

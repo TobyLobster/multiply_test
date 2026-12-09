@@ -1,0 +1,58 @@
+; mult90.a
+; Author: Repose
+; 8 x 8 bit unsigned multiply, 16 bit result.
+; Rolling right shift/add; destructive multiplier; 1-way unroll
+; Classical rolling shift/add; related published 6502 variants predate this contribution.
+;
+; Input (each byte provided ONCE; little endian): x0=$10, y0=$13
+; Output (little endian): z0=$13, z1=A
+; Clobbers: A, X, Y, N/V/Z/C and private ZP listed below; inputs need not survive.
+; D=0 on entry, normal JSR/RTS, no interrupt-time sharing.
+; No self-modifying code; tables and instructions may reside in ROM.
+; Extra stack scratch: 0 byte(s), excluding caller return address.
+; Image load: $0200; multiplication entry: $0200.
+; No initialization required.
+; Timing includes final RTS; excludes caller JSR, input binding and one-time init.
+; Exact min/max: 134 / 166 cycles.
+; Average cycles: 150.000000000 (exhaustive).
+; Exact rational mean: 150
+; Code bytes (excl init): 18; data bytes: 0; total: 18.
+; One-time init bytes (excluded): 0; full assembled image: 18 bytes.
+; ZP bytes (unique input/output/scratch): 2; $10, $13.
+; No executable code in ZP. All instructions documented NMOS 6502.
+; Reassembled image replay: 131,072 cases, zero arithmetic mismatches.
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $10  y = $13
+;! out:    $13, A
+;! entry:  mult
+;! poke:   D=0
+;! method: shift and add
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! notes:  Rolling right shift/add; destructive multiplier; 1-way unroll
+x0 = $10
+y0 = $13
+z0 = $13
+; z1 in A
+* = $0200
+data_start
+data_end
+code_start
+mult
+umult8
+umult
+    lda #0
+    ldx #8
+    lsr y0
+loop
+    bcc noadd0
+    clc
+    adc x0
+noadd0
+    ror
+    ror y0
+    dex
+    bne loop
+    rts
+code_end
+

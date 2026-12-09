@@ -1,0 +1,153 @@
+; mult102.a
+; Author: Repose
+; 16 x 16 bit unsigned multiply, 32 bit result.
+; Overlapping quarter-square; aliased pointer inputs, direct accumulation
+; Quarter-square method; TobyLobster corpus is a reference; Repose scheduling and resource adaptation.
+;
+; Input (each byte provided ONCE; little endian): x0=$2c, x1=$2e, y0=$12, y1=$13
+; Output (little endian): z0=$14, z1=Y, z2=A, z3=$17
+; Clobbers: A, X, Y, N/V/Z/C and private ZP listed below; inputs need not survive.
+; D=0 on entry, normal JSR/RTS, no interrupt-time sharing.
+; No self-modifying code; tables and instructions may reside in ROM.
+; Extra stack scratch: 0 byte(s), excluding caller return address.
+; Image load: $0200; multiplication entry: $0600.
+; Call init at $0687 once before first use (22 cycles, includes RTS).
+; Timing includes final RTS; excludes caller JSR, input binding and one-time init.
+; Observed min/max: 195 / 225 cycles.
+; Average cycles: 207.062318097 (algebraic mean, sampled correctness).
+; Exact rational mean: 444662942231/2147483648
+; Code bytes (excl init): 135; data bytes: 1024; total: 1159.
+; One-time init bytes (excluded): 13; full assembled image: 1172 bytes.
+; ZP bytes (unique input/output/scratch): 16; $12, $13, $14, $16, $17, $21, $22, $23, $28, $29, $2a, $2b, $2c, $2d, $2e, $2f.
+; No executable code in ZP. All instructions documented NMOS 6502.
+; Reassembled image replay: 1,001,521 cases, zero arithmetic mismatches.
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $2c,$2e  y = $12,$13
+;! out:    $14, Y, A, $17
+;! entry:  umult
+;! poke:   D=0 $21=$02 $23=$04 $2d=$02 $2f=$02
+;! method: tables of squares
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! notes:  Overlapping quarter-square; aliased pointer inputs, direct accumulation
+x0 = $2c
+x1 = $2e
+y0 = $12
+y1 = $13
+z0 = $14
+; z1 in Y
+; z2 in A
+z3 = $17
+w16 = $16
+w21 = $21
+w22 = $22
+w23 = $23
+w28 = $28
+w29 = $29
+w2a = $2a
+w2b = $2b
+w2d = $2d
+w2f = $2f
+* = $0200
+data_start
+tables
+    !for i,0,511 {
+        !byte <((i*i)/4)
+    }
+    !for i,0,511 {
+        !byte >((i*i)/4)
+    }
+data_end
+* = $0600
+code_start
+umult16
+umult
+    lda x1
+    sta w22
+    ldy y0
+    tya
+    sec
+    sbc x1
+    bcs L2010
+    sbc #$00
+    eor #$ff
+L2010
+    tax
+    lda (x1),y
+    sbc tables+$0000,x
+    sta w2a
+    lda (w22),y
+    sbc tables+$0200,x
+    sta w2b
+    ldy y1
+    tya
+    sbc x1
+    bcs L202a
+    sbc #$00
+    eor #$ff
+L202a
+    tax
+    lda (x1),y
+    sbc tables+$0000,x
+    sta w16
+    lda (w22),y
+    sbc tables+$0200,x
+    sta z3
+    lda x0
+    sta w22
+    tya
+    sbc x0
+    bcs L2046
+    sbc #$00
+    eor #$ff
+L2046
+    tax
+    lda (x0),y
+    sbc tables+$0000,x
+    sta w28
+    lda (w22),y
+    sbc tables+$0200,x
+    sta w29
+    ldy y0
+    tya
+    sbc x0
+    bcs L2060
+    sbc #$00
+    eor #$ff
+L2060
+    tax
+    lda (x0),y
+    sbc tables+$0000,x
+    sta z0
+    lda (w22),y
+    sbc tables+$0200,x
+    clc
+    adc w28
+    tay
+    lda w29
+    adc w2b
+    tax
+    bcc L207b
+    inc z3
+    clc
+L207b
+    tya
+    adc w2a
+    tay
+    txa
+    adc w16
+    bcc L2086
+    inc z3
+L2086
+    rts
+code_end
+init_start
+init
+    lda #$02
+    sta w21
+    sta w2d
+    sta w2f
+    lda #$04
+    sta w23
+    rts
+init_end

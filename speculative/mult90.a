@@ -1,0 +1,97 @@
+;---------------------------------------------------------------
+; mult90.a
+;
+; unsigned 8x8 -> 16-bit multiply, no tables
+; from Claude Fable 5 AI.
+;
+; Fully unrolled shift-and-add ("shift product right" form).
+; The multiplier and the product low byte share the SAME zero
+; page location: as multiplier bits fall out the bottom of MIER,
+; product bits rotate in at the top. This halves the shift work,
+; which is where all the time goes.
+;
+; entry:  MIER (zp) = multiplier   (destroyed)
+;         MAND (zp) = multiplicand (preserved)
+; exit:   A    = product high byte
+;         MIER = product low byte
+;         C    = 0 (always), X/Y untouched
+;
+; time:   109 average
+; size:   69 bytes
+;
+; Tips:
+;  - If you know one factor tends to have fewer 1-bits, make it
+;    the multiplier (each 1-bit costs 4 extra cycles).
+;  - Keep the whole routine inside one page, or a taken BCC that
+;    crosses a page costs +1 cycle.
+;---------------------------------------------------------------
+
+MIER = $02
+MAND = $03
+
+* = $0200
+
+mult:   lda #0
+        lsr MIER        ; multiplier bit 0 -> C, free bit at top
+
+        bcc b1          ; bit 0
+        clc
+        adc MAND
+b1:     ror             ; 16-bit shift right through A:MIER;
+        ror MIER        ; product bit drops into MIER,
+                        ; next multiplier bit drops into C
+        bcc b2          ; bit 1
+        clc
+        adc MAND
+b2:     ror
+        ror MIER
+
+        bcc b3          ; bit 2
+        clc
+        adc MAND
+b3:     ror
+        ror MIER
+
+        bcc b4          ; bit 3
+        clc
+        adc MAND
+b4:     ror
+        ror MIER
+
+        bcc b5          ; bit 4
+        clc
+        adc MAND
+b5:     ror
+        ror MIER
+
+        bcc b6          ; bit 5
+        clc
+        adc MAND
+b6:     ror
+        ror MIER
+
+        bcc b7          ; bit 6
+        clc
+        adc MAND
+b7:     ror
+        ror MIER
+
+        bcc b8          ; bit 7
+        clc
+        adc MAND
+b8:     ror
+        ror MIER        ; final product bit 0..7 now in MIER
+        rts
+
+;---------------------------------------------------------------
+; Variant: if the multiplicand is fixed for a batch of multiplies
+; (or you can afford setup once), store MAND-1 instead and DELETE
+; every CLC above. The add path is only ever entered with C=1
+; (set by the lsr/ror), so ADC (MAND-1) adds exactly MAND.
+; Requires MAND >= 1; test for zero once and bail with a 0 result.
+; New timing: 87..103 cycles, ~95 average.
+;
+; Squeeze further with self-modifying code: patch the operand of
+; eight "adc #imm" instructions with MAND-1 (immediate ADC is 2
+; cycles instead of 3): 87..95 cycles.
+;---------------------------------------------------------------

@@ -4,6 +4,16 @@
 ; 16 bit x 32 bit unsigned multiply, 32 bit result
 ; Average cycles: 909.00
 ; 50 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $02,$03  y = $04,$05
+;! out:    Y, X, $08, $09
+;! entry:  mult
+;! poke:   $06=$00 $07=$00
+;! method: shift and add
+;! from:   [BBC BASIC ROM](https://archive.org/details/BBCMicroCompendium/page/364/mode/2up) integer multiply code (1981)
+;! bits:   16x32=32 (*partial result,low 32 bits only*)
+;! notes:  16 x 32 bit unsigned multiply, 32 bit low bytes result
 
 
 factorA  = $02          ; 2 bytes

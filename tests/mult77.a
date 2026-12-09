@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 288.00
 ; 43 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $02  y = $04
+;! out:    $05, $06
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Instrumentation of a Savonius Wind Turbine*](https://archive.org/details/instrumentationo00babb/page/108/mode/2up) by Samuel Martin Babb (1979)
 
 mul1    = $02   ; multiplier
 mul1h   = $03   ; temp

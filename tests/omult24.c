@@ -1,5 +1,8 @@
 // omult24.c
 
+// In random mode this test uses wider operands than INPUT_END suggests
+#define FULL_WIDTH_RANDOM_INPUTS
+
 // specify range of input values
 static const uint64_t INPUT_START = 0UL;
 static const uint64_t INPUT_END   = 65536UL * 65536UL;

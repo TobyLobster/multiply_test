@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 174.0
 ; 630 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = X  y = Y
+;! out:    $00, $01
+;! entry:  mult4packed
+;! method: four bit multiply
+;! from:   [MVittiS at GitHub](https://github.com/MVittiS/Fast6502Mult/blob/master/mult4packed.s) (2018)
 
 multA = $0
 multArot = $1

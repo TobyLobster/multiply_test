@@ -5,6 +5,13 @@
 ; 16 bit signed x 8 bit sign-magnitude multiply, 16 bit result (divides by 128, not 256)
 ; Average cycles: 202.01
 ; 179 bytes
+;
+;! entry:  Multiply16_8
+;! check:  custom
+;! method: shift and add
+;! from:   [*Stellar 7*, for the Apple II](https://6502disassembly.com/a2-stellar7/ROCK1.html) (1983)
+;! bits:   16x8=16 (*partial result*, div 128)
+;! notes:  16 signed x 8 bit sign-magnitude, 16 bit result, div 128
 
 * = $0200
 

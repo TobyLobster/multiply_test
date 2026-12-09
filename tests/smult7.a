@@ -5,6 +5,14 @@
 ; 8 bit x 8 bit signed multiply, 16 bit result
 ; Average cycles: 88.50
 ; 1400 bytes
+;
+;! op:     signed 8x8=16
+;! in:     x = X  y = Y
+;! out:    X, Y
+;! entry:  MUL
+;! method: tables of squares
+;! from:   [Oswald/Resource at codebase64](https://www.codebase64.org/doku.php?id=base:fast_8bit_multiplication_16bit_product) (2015)
+;! notes:  8 x 8 bit *signed* multiply (16 bit result) with *bug fix*
 
 
 XTMP     = $02  ;temporary for X reg

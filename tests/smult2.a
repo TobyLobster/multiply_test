@@ -15,6 +15,14 @@
 ; 8 bit x 8 bit signed multiply, 16 bit result
 ; Average cycles: 329.67
 ; 49 bytes
+;
+;! op:     signed 8x8=16
+;! in:     x = A  y = $03
+;! out:    $02, X
+;! entry:  mult
+;! method: booth's algorithm
+;! from:   [Marcus Thill](https://markusthill.github.io/programming/an-efficient-implementation-of-the-booth-algorithm-in-6502-assembler/) (2017)
+;! notes:  8 x 8 bit *signed* multiply (16 bit result), Booth's Algorithm, *bug fixed* and optimised
 
 
 prod_low = $02       ; 1 byte.

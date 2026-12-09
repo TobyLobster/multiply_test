@@ -4,6 +4,13 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 633.00
 ; 37 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $70,$71  y = $74,$75
+;! out:    $70, $71, $72, $73
+;! entry:  mult16
+;! method: shift and add
+;! from:   [julie_m at stardot](https://stardot.org.uk/forums/viewtopic.php?p=380587#p380587) (Note: preserves carry) (2023)
 
 * = $0200
 

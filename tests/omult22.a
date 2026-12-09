@@ -46,6 +46,14 @@
 ; 32 bit x 32 bit unsigned multiply, 64 bit result
 ; Average cycles: 1653.00
 ; 59 bytes
+;
+;! entry:  mult
+;! random: 10000000
+;! check:  custom
+;! method: modified shift and add
+;! from:   [Dr Jefyll](http://forum.6502.org/viewtopic.php?f=9&t=689&start=0#p19958) (2012) with modifications and expanded to 32 bit by TobyLobster (2023)
+;! bits:   32x32=64
+;! notes:  32 x 32 bit unsigned multiply, 64 bit result (tested over millions of random inputs, and all 16 bit inputs)
 
 multiplicand    = $02   ; 4 bytes
 multiplier      = $06   ; 4 bytes

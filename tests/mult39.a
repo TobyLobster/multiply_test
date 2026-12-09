@@ -6,6 +6,14 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 107
 ; 69 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = A  y = $03
+;! out:    $02, A
+;! entry:  Multiply8x8
+;! method: shift and add
+;! from:   [*Revs* (BBC Micro)](https://revs.bbcelite.com/source/main/subroutine/multiply8x8.html) (1985)
+;! notes:  tweaked slightly
 
 
 t = $02

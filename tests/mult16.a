@@ -4,6 +4,13 @@
 ; 8 bit x 8 bit unsigned multiply, 16 bit result
 ; Average cycles: 67.48
 ; 574 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = A  y = $02
+;! out:    $03, A
+;! entry:  mult8
+;! method: tables of squares
+;! from:   [litwr (Vladimir Lidovski) and Urusergi codebase64](https://www.codebase64.org/doku.php?id=base:another_fast_8bit_multiplication) (2015)
 
 
 ; Fast 8bit * 8bit = 16bit multiply with 512 bytes tables

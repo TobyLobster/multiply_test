@@ -4,6 +4,14 @@
 ; 8 bit x 8bit unsigned multiply, 16 bit result
 ; Average cycles: 188.00
 ; 20 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $02  y = $03
+;! out:    $04, A
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Programming The 6502*](https://archive.org/details/Programming_the_6502_OCR/page/n89/mode/2up) by Rodnay Zaks (1983)
+;! notes:  at label 'noadd' use 'ror' not 'lsr' as seen in some editions of the book
 
 c = $02     ; multiplier
 d = $03     ; multiplicand

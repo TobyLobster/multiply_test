@@ -5,6 +5,13 @@
 ; 8 bit x 8bit unsigned multiply, 16 bit result
 ; Average cycles: 278
 ; 35 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = $04  y = $05
+;! out:    $02, $03
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Meteors* (BBC Micro)](https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Diversions/Meteors/-/blob/master/Srce6502/MetSrc) (1982)
 
 
 _a = $02        ; two bytes

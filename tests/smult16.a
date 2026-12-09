@@ -1,0 +1,101 @@
+; smult16.a
+; Author: Repose
+; 8 x 8 bit signed (two's complement) multiply, 16 bit result.
+; Signed quarter-square: reuse positive difference planes, compensate negative borrow in tables
+; Signed quarter-square lineage (Piotr Fusik); Repose table-sharing/borrow compensation.
+;
+; Input (each byte provided ONCE; little endian): x0=A, y0=X
+; Output (little endian): z0=$10, z1=A
+; Clobbers: A, X, Y, N/V/Z/C and private ZP listed below; inputs need not survive.
+; D=0 on entry, normal JSR/RTS, no interrupt-time sharing.
+; No self-modifying code; tables and instructions may reside in ROM.
+; Extra stack scratch: 0 byte(s), excluding caller return address.
+; Image load: $0200; multiplication entry: $0900.
+; Call init at $0928 once before first use (16 cycles, includes RTS).
+; Timing includes final RTS; excludes caller JSR, input binding and one-time init.
+; Exact min/max: 50 / 53 cycles.
+; Average cycles: 51.494140625 (exhaustive).
+; Exact rational mean: 26365/512
+; Code bytes (excl init): 40; data bytes: 1792; total: 1832.
+; One-time init bytes (excluded): 9; full assembled image: 1841 bytes.
+; ZP bytes (unique input/output/scratch): 5; $10, $20, $21, $22, $23.
+; No executable code in ZP. All instructions documented NMOS 6502.
+; Reassembled image replay: 131,072 cases, zero arithmetic mismatches.
+; Optional umult_carry_set ($0901): caller already has C=1; min/avg/max 48/49.494140625/51.
+; Standard entry does not require carry. Do not count SEC as free unless C is known.
+;
+; x0 in A
+; y0 in X
+;
+;! op:     signed 8x8=16
+;! in:     x = A  y = X
+;! out:    $10, A
+;! entry:  umult
+;! poke:   D=0 $21=$02 $23=$04
+;! method: tables of squares
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! notes:  Signed quarter-square: reuse positive difference planes, compensate negative borrow in tables
+z0 = $10
+; z1 in A
+p0 = $20
+p1 = $22
+* = $0200
+data_start
+sl
+    !for i,0,511 {
+        !byte <(((i-256)*(i-256))/4)
+    }
+sh
+    !for i,0,511 {
+        !byte >(((i-256)*(i-256))/4)
+    }
+biasmap
+    !for i,128,255 {
+        !byte i
+    }
+    !for i,0,127 {
+        !byte i
+    }
+dl
+    !for i,0,255 {
+        !byte <(((i-256)*(i-256))/4-1)
+    }
+dh
+    !for i,0,255 {
+        !byte >(((i-256)*(i-256))/4-1)
+    }
+data_end
+code_start
+smult8
+umult
+    sec
+umult_carry_set
+    eor #$80
+    ldy biasmap,x
+    sta p0
+    sta p1
+    tya
+    sbc p0
+    tax
+    lda (p0),y
+    bcc negative
+    sbc sl+256,x
+    sta z0
+    lda (p1),y
+    sbc sh+256,x
+    rts
+negative
+    sbc dl,x
+    sta z0
+    lda (p1),y
+    sbc dh,x
+    rts
+code_end
+init_start
+init
+    lda #>sl
+    sta p0+1
+    lda #>sh
+    sta p1+1
+    rts
+init_end

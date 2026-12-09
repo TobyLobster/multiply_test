@@ -40,6 +40,14 @@
 ; 24 bit x 24 bit unsigned multiply, 48 bit result
 ; Average cycles: 1014.00
 ; 49 bytes
+;
+;! entry:  mult
+;! random: 10000000
+;! check:  custom
+;! method: modified shift and add
+;! from:   [Dr Jefyll](http://forum.6502.org/viewtopic.php?f=9&t=689&start=0#p19958) (2012) with modifications and expanded to 24 bit by TobyLobster (2023)
+;! bits:   24x24=48
+;! notes:  24 x 24 bit unsigned multiply, 48 bit result (tested over millions of random inputs, and all 16 bit inputs)
 
 multiplicand    = $02   ; 3 bytes
 multiplier      = $05   ; 3 bytes

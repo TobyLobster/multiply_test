@@ -4,6 +4,15 @@
 ; 16 bit x 8 bit unsigned multiply, 16 bit result (2 low bytes) (NOTE: MSB order!)
 ; Average cycles: 267.00
 ; 34 bytes
+;
+;! op:     unsigned 16x8=16
+;! in:     x = $03,$02  y = A
+;! out:    $05, $04
+;! entry:  unspm
+;! method: shift and add
+;! from:   [*How to program microcomputers*](https://archive.org/details/howtoprogrammicr00bard/page/192/mode/2up) by William T Barden (1977)
+;! bits:   16x8=16 (*partial result,low 16 bits only*)
+;! notes:  16 x 8 bit unsigned multiply, *ONLY low 16 bit* result
 
 
 mcand = $02       ; 2 bytes (high byte is first)

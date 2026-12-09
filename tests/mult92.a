@@ -1,0 +1,70 @@
+; mult92.a
+; Author: Repose
+; 16 x 16 bit unsigned multiply, 32 bit result.
+; Rolling right shift/add; destructive multiplier; 1-way unroll
+; Classical rolling shift/add; related published 6502 variants predate this contribution.
+;
+; Input (each byte provided ONCE; little endian): x0=$10, x1=$11, y0=$13, y1=$14
+; Output (little endian): z0=$13, z1=$14, z2=$16, z3=A
+; Clobbers: A, X, Y, N/V/Z/C and private ZP listed below; inputs need not survive.
+; D=0 on entry, normal JSR/RTS, no interrupt-time sharing.
+; No self-modifying code; tables and instructions may reside in ROM.
+; Extra stack scratch: 0 byte(s), excluding caller return address.
+; Image load: $0200; multiplication entry: $0200.
+; No initialization required.
+; Timing includes final RTS; excludes caller JSR, input binding and one-time init.
+; Exact min/max: 422 / 694 cycles.
+; Average cycles: 558.000000000 (algebraic mean, sampled correctness).
+; Exact rational mean: 558
+; Code bytes (excl init): 34; data bytes: 0; total: 34.
+; One-time init bytes (excluded): 0; full assembled image: 34 bytes.
+; ZP bytes (unique input/output/scratch): 5; $10, $11, $13, $14, $16.
+; No executable code in ZP. All instructions documented NMOS 6502.
+; Reassembled image replay: 1,001,521 cases, zero arithmetic mismatches.
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $10,$11  y = $13,$14
+;! out:    $13, $14, $16, A
+;! entry:  umult
+;! poke:   D=0
+;! method: shift and add
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! notes:  Rolling right shift/add; destructive multiplier; 1-way unroll
+x0 = $10
+x1 = $11
+y0 = $13
+y1 = $14
+z0 = $13
+z1 = $14
+z2 = $16
+; z3 in A
+* = $0200
+data_start
+data_end
+code_start
+umult16
+umult
+    lda #0
+    sta z2
+    ldx #16
+    lsr y1
+    ror y0
+loop
+    bcc noadd0
+    clc
+    tay
+    lda z2
+    adc x0
+    sta z2
+    tya
+    adc x1
+noadd0
+    ror
+    ror z2
+    ror y1
+    ror y0
+    dex
+    bne loop
+    rts
+code_end
+

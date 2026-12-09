@@ -1,0 +1,84 @@
+; omult34.a
+; Author: Repose
+; 24 x 24 bit unsigned multiply, 48 bit result.
+; Compact rolling multiply with non-destructive multiplier-bit extraction
+; Repose implementation of established arithmetic identities; no claim of priority for the mathematical identity.
+;
+; Input (each byte provided ONCE; little endian): x0=$10, x1=$11, x2=$12, y0=$13, y1=$14, y2=$15
+; Output (little endian): z0=$13, z1=$14, z2=$15, z3=$16, z4=$17, z5=A
+; Clobbers: A, X, Y, N/V/Z/C and private ZP listed below; inputs need not survive.
+; D=0 on entry, normal JSR/RTS, no interrupt-time sharing.
+; No self-modifying code; tables and instructions may reside in ROM.
+; Extra stack scratch: 0 byte(s), excluding caller return address.
+; Image load: $0200; multiplication entry: $0200.
+; No initialization required.
+; Timing includes final RTS; excludes caller JSR, input binding and one-time init.
+; Exact min/max: 1071 / 1695 cycles.
+; Average cycles: 1383.000000000 (algebraic mean, sampled correctness).
+; Exact rational mean: 1383
+; Code bytes (excl init): 47; data bytes: 0; total: 47.
+; One-time init bytes (excluded): 0; full assembled image: 47 bytes.
+; ZP bytes (unique input/output/scratch): 8; $10, $11, $12, $13, $14, $15, $16, $17.
+; No executable code in ZP. All instructions documented NMOS 6502.
+; Reassembled image replay: 1,003,025 cases, zero arithmetic mismatches.
+;
+;! op:     unsigned 24x24=48
+;! in:     x = $10,$11,$12  y = $13,$14,$15
+;! out:    $13, $14, $15, $16, $17, A
+;! entry:  umult
+;! poke:   D=0
+;! random: 10000000
+;! method: shift and add
+;! from:   [*Repose on 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967)
+;! notes:  Compact rolling multiply with non-destructive multiplier-bit extraction
+x0 = $10
+x1 = $11
+x2 = $12
+y0 = $13
+y1 = $14
+y2 = $15
+z0 = $13
+z1 = $14
+z2 = $15
+z3 = $16
+z4 = $17
+; z5 in A
+* = $0200
+data_start
+data_end
+code_start
+umult24
+umult
+    lda #0
+    sta z3
+    sta z4
+    ldx #24
+loop
+    tay
+    lda y0
+    lsr
+    tya
+    bcc noadd0
+    clc
+    tay
+    lda z3
+    adc x0
+    sta z3
+    lda z4
+    adc x1
+    sta z4
+    tya
+    adc x2
+noadd0
+    ror
+    ror z4
+    ror z3
+    ror y2
+    ror y1
+    ror y0
+    dex
+    bne loop
+    rts
+code_end
+
+

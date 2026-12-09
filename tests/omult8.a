@@ -16,6 +16,13 @@
 ; Error 0: 44124
 ;
 ; Root-mean-square deviation: 167.60 (smaller is better)
+;
+;! entry:  FMLTU
+;! check:  custom
+;! method: logarithms
+;! from:   [*Elite*, Second Processor version](https://www.bbcelite.com/6502sp/main/subroutine/fmltu.html) (1985)
+;! bits:   8x8=8 (*partial result, approx high byte*)
+;! notes:  8 x 8 bit unsigned multiply, 8 bit high byte *approximate* result
 
 
 Q       = $02    ; multiplier

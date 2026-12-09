@@ -5,6 +5,14 @@
 ; 8 bit x 8bit unsigned multiply, 16 bit result
 ; Average cycles: 45.49
 ; 1580 bytes
+;
+;! op:     unsigned 8x8=16
+;! in:     x = X  y = Y
+;! out:    $0a, A
+;! entry:  mult
+;! poke:   $07=$02 $09=$04
+;! method: tables of squares
+;! from:   TobyLobster (2023), based on [Nick Jameson's 3D Demo](https://github.com/simondotm/bbc-micro-3d/tree/master/source) for the BBC Micro (1994)
 
 result          = $04   ; 2 bytes
 
@@ -82,9 +90,11 @@ mult
     rts
 
 ; call this once to initialise high bytes of pointers to table
+init_start
 mult_init
     lda #>squaretable1_lsb          ; high byte (#2 in this instance)
     sta lmul0+1
     lda #>squaretable1_msb          ; high byte (#4 in this instance)
     sta lmul1+1
     rts
+init_end

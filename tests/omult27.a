@@ -4,6 +4,15 @@
 ; 16 bit x 8 bit unsigned multiply, 16 bit result (high bytes)
 ; Average cycles: 444.00
 ; 22 bytes
+;
+;! op:     unsigned 16x8=16 >>8
+;! in:     x = $02,$03  y = $04
+;! out:    $05, $06
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Starship Command*](http://www.level7.org.uk/miscellany/starship-command-disassembly.txt) at $0fa8 and $10be (1983)
+;! bits:   16x8=16 (*partial result, high 16 bits only*)
+;! notes:  16 x 8 bit unsigned multiply, *ONLY high 16 bit* result
 
 input_fraction  = $02       ;
 input_pixels    = $03       ;

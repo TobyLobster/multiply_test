@@ -4,6 +4,15 @@
 ; 3 bit x 8 bit unsigned multiply, 8 bit result (high bits)
 ; Average cycles: 60.00
 ; 16 bytes
+;
+;! op:     unsigned 8x3=8 >>3
+;! in:     x = $03  y = $02
+;! out:    A
+;! entry:  mult
+;! method: shift and add
+;! from:   [*Starship Command*](http://www.level7.org.uk/miscellany/starship-command-disassembly.txt) at $1e69 (1983)
+;! bits:   3x8=8 (*partial result, high 8 bits only*)
+;! notes:  3 x 8 bit unsigned multiply, *ONLY high 8 bit* result
 
 sine    = $02   ; multiplicand (3 bits)
 radius  = $03   ; multiplier (8 bits)

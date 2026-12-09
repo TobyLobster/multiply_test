@@ -7,6 +7,13 @@
 ; 16 bit x 16 bit multiply, 16 bit result (low bytes).
 ; Average cycles: 223.66
 ; 32 bytes
+;
+;! entry:  mult
+;! check:  custom
+;! method: shift and add
+;! from:   [BBC BASIC ROM](https://archive.org/details/BBCMicroCompendium/page/302/mode/1up?q=9236) multidimensional array access code (1981)
+;! bits:   16x16=16 (*partial result,low 16 bits only*)
+;! notes:  16 x 16 bit unsigned multiply, *ONLY low 16 bit* result (overflow not properly detected)
 
 multiplicand = $02
 multiplier   = $04

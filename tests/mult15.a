@@ -4,6 +4,14 @@
 ; 16 bit x 16 bit unsigned multiply, 32 bit result
 ; Average cycles: 204.60
 ; 2180 bytes
+;
+;! op:     unsigned 16x16=32
+;! in:     x = $04,$05  y = $02,$03
+;! out:    $06, $07, A, Y
+;! entry:  mult
+;! poke:   $8c=$02 $8e=$04 $90=$06 $92=$08
+;! method: tables of squares
+;! from:   [Repose at codebase64](https://www.codebase64.org/doku.php?id=base:fastest_multiplication) (2017, updated in 2023)
 
 
 ; How to use:
@@ -154,6 +162,7 @@ fin
 ; Once only initialisation
 ; this could set up the pointer values in a loop to save memory
 ; it could also generate the square tables in code rather than load them
+init_start
 init
     lda #>sqrlo
     sta p_sqr_lo+1
@@ -167,3 +176,4 @@ init
     lda #>negsqrhi
     sta p_invsqr_hi+1
     rts
+init_end

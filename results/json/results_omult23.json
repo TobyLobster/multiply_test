@@ -1,0 +1,15 @@
+{
+    "results": {
+        "title": "omult23",
+        "bytes": "76",
+        "AverageCycles": "4404.94",
+        "MinCycles": "2851",
+        "MaxCycles": "5959",
+        "Inputs": "10000000",
+        "ZeroPage": "17",
+        "ZeroPageUse": "$02-$07, $14-$1b, $44-$46",
+        "Mode": "random",
+        "InitBytes": "0",
+        "Hash": "d2077e3111263fdc"
+    }
+}

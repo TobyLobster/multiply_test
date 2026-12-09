@@ -5,6 +5,15 @@
 ; 8 bit x 8 bit unsigned multiply, 8 bit result (low byte)
 ; Average cycles: 181.04
 ; 27 bytes
+;
+;! op:     unsigned 8x8=8
+;! in:     x = A  y = X
+;! out:    A
+;! entry:  mulAbyX
+;! method: shift and add
+;! from:   [*Gateway to Apshai*, for the Atari 8-bit family](http://bringerp.free.fr/RE/Gta/downloads.php5) (1983)
+;! bits:   8x8=8 (*partial result, low byte only*)
+;! notes:  8 x 8 bit unsigned multiply, *ONLY low 8 bit* result
 
 localA = $02
 localX = $03
