@@ -30,7 +30,7 @@
 ;! random: 10000000
 ;! method: tables of squares
 ;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967) (2026)
-;! notes:  Fused 24-bit quarter-square rows; two high-plane pointers replaced by patched absolute-Y loads; Firemonger/Repose lineage
+;! notes:  24 x 24 bit unsigned multiply (48 bit result). Fused 24-bit quarter-square rows; two high-plane pointers replaced by patched absolute-Y loads; Firemonger/Repose lineage
 x0 = $20
 x1 = $28
 x2 = $30

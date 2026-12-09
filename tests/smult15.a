@@ -32,7 +32,7 @@
 ;! poke:   D=0 $21=$02 $23=$04
 ;! method: tables of squares
 ;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967) (2026)
-;! notes:  Shared sum/difference planes; signed bias map
+;! notes:  8 x 8 bit *signed* multiply (16 bit result). Shared sum/difference planes; signed bias map
 z0 = $10
 ; z1 in A
 p0 = $20

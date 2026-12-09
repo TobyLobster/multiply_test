@@ -30,7 +30,7 @@
 ;! random: 10000000
 ;! method: shift and add
 ;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967) (2026)
-;! notes:  Compact rolling multiply with non-destructive multiplier-bit extraction
+;! notes:  24 x 24 bit unsigned multiply (48 bit result). Compact rolling multiply with non-destructive multiplier-bit extraction
 x0 = $10
 x1 = $11
 x2 = $12

@@ -6,7 +6,7 @@
 ;! random: 10000000
 ;! method: tables of squares
 ;! from:   [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119780#p119780) (2026)
-;! notes:
+;! notes:  32 x 32 bit unsigned multiply (64 bit result)
 
 ; Usage
 ; 1. Reserve $8500..$8ec5 for tables and $10..$3b for the documented ZP layout, or relocate both consistently.
