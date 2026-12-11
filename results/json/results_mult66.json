@@ -10,6 +10,6 @@
         "ZeroPageUse": "$06-$0a",
         "Mode": "exhaustive",
         "InitBytes": "9",
-        "Hash": "90fe624349214d52"
+        "Hash": "a328e8d7fab37c77"
     }
 }

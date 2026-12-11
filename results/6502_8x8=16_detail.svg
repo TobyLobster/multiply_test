@@ -133,7 +133,6 @@ z
      <use xlink:href="#m13cfef3782" x="3316.95" y="273.94556" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#m13cfef3782" x="4195.8" y="300.89556" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#m13cfef3782" x="4386.2175" y="312.75356" style="fill: #ffa500; stroke: #ffa500"/>
-     <use xlink:href="#m13cfef3782" x="11666.025" y="350.48356" style="fill: #ffa500; stroke: #ffa500"/>
     </g>
    </g>
    <g id="matplotlib.axis_1">
@@ -1739,7 +1738,6 @@ L 402.0975 155.344
     <path clip-path="url(#pa5df9e7382)" style="fill: none; stroke: #ffa500; stroke-width: 1.5"/>
     <path clip-path="url(#pa5df9e7382)" style="fill: none; stroke: #ffa500; stroke-width: 1.5"/>
     <path clip-path="url(#pa5df9e7382)" style="fill: none; stroke: #ffa500; stroke-width: 1.5"/>
-    <path clip-path="url(#pa5df9e7382)" style="fill: none; stroke: #ffa500; stroke-width: 1.5"/>
    </g>
    <g id="line2d_81">
     <defs>
@@ -1764,7 +1762,6 @@ L -3 -0
      <use xlink:href="#me89960d978" x="3316.95" y="295.484" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#me89960d978" x="4195.8" y="321.356" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#me89960d978" x="4386.2175" y="336.448" style="fill: #ffa500; stroke: #ffa500"/>
-     <use xlink:href="#me89960d978" x="11666.025" y="353.696" style="fill: #ffa500; stroke: #ffa500"/>
     </g>
    </g>
    <g id="line2d_82">
@@ -1786,7 +1783,6 @@ L -3 -0
      <use xlink:href="#me89960d978" x="3316.95" y="252.364" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#me89960d978" x="4195.8" y="280.392" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#me89960d978" x="4386.2175" y="289.016" style="fill: #ffa500; stroke: #ffa500"/>
-     <use xlink:href="#me89960d978" x="11666.025" y="347.228" style="fill: #ffa500; stroke: #ffa500"/>
     </g>
    </g>
    <g id="patch_3">

@@ -127,7 +127,6 @@ z
      <use xlink:href="#m13cfef3782" x="217.26" y="432.8447" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#m13cfef3782" x="250.74" y="435.2702" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#m13cfef3782" x="257.994" y="436.33742" style="fill: #ffa500; stroke: #ffa500"/>
-     <use xlink:href="#m13cfef3782" x="535.32" y="439.73312" style="fill: #ffa500; stroke: #ffa500"/>
     </g>
    </g>
    <g id="matplotlib.axis_1">
@@ -1693,9 +1692,6 @@ L 250.74 433.42488
     <path d="M 257.994 438.46992 
 L 257.994 434.20104 
 " clip-path="url(#pa5df9e7382)" style="fill: none; stroke: #ffa500; stroke-width: 1.5"/>
-    <path d="M 535.32 440.02224 
-L 535.32 439.44012 
-" clip-path="url(#pa5df9e7382)" style="fill: none; stroke: #ffa500; stroke-width: 1.5"/>
    </g>
    <g id="line2d_87">
     <defs>
@@ -1720,7 +1716,6 @@ L -3 -0
      <use xlink:href="#me89960d978" x="217.26" y="434.78316" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#me89960d978" x="250.74" y="437.11164" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#me89960d978" x="257.994" y="438.46992" style="fill: #ffa500; stroke: #ffa500"/>
-     <use xlink:href="#me89960d978" x="535.32" y="440.02224" style="fill: #ffa500; stroke: #ffa500"/>
     </g>
    </g>
    <g id="line2d_88">
@@ -1742,7 +1737,6 @@ L -3 -0
      <use xlink:href="#me89960d978" x="217.26" y="430.90236" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#me89960d978" x="250.74" y="433.42488" style="fill: #ffa500; stroke: #ffa500"/>
      <use xlink:href="#me89960d978" x="257.994" y="434.20104" style="fill: #ffa500; stroke: #ffa500"/>
-     <use xlink:href="#me89960d978" x="535.32" y="439.44012" style="fill: #ffa500; stroke: #ffa500"/>
     </g>
    </g>
    <g id="patch_3">
@@ -2772,20 +2766,8 @@ Q 113.751 408.799034 113.751 423.800836
     </g>
    </g>
    <g id="text_80">
-    <!-- mult103 -->
-    <g transform="translate(540.32 442.73312) scale(0.1 -0.1)">
-     <use xlink:href="#DejaVuSans-50"/>
-     <use xlink:href="#DejaVuSans-58" transform="translate(97.40625 0)"/>
-     <use xlink:href="#DejaVuSans-4f" transform="translate(160.78125 0)"/>
-     <use xlink:href="#DejaVuSans-57" transform="translate(188.5625 0)"/>
-     <use xlink:href="#DejaVuSans-14" transform="translate(227.765625 0)"/>
-     <use xlink:href="#DejaVuSans-13" transform="translate(291.390625 0)"/>
-     <use xlink:href="#DejaVuSans-16" transform="translate(355.015625 0)"/>
-    </g>
-   </g>
-   <g id="text_81">
     <!-- mult66 -->
-    <g transform="translate(517.569219 428.73312) scale(0.1 -0.1)">
+    <g transform="translate(540.32 442.73312) scale(0.1 -0.1)">
      <use xlink:href="#DejaVuSans-50"/>
      <use xlink:href="#DejaVuSans-58" transform="translate(97.40625 0)"/>
      <use xlink:href="#DejaVuSans-4f" transform="translate(160.78125 0)"/>

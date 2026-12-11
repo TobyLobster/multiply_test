@@ -6,13 +6,21 @@
 ; Average cycles: 45.49
 ; 1580 bytes
 ;
+; There are two entry points:
+;   mult            the normal entry point. Carry can be anything on entry.
+;   mult_carry_set  if carry is known to be set on entry, enter here to skip the SEC.
+;                   This saves two cycles (43.49 cycles on average) and, if 'mult' is
+;                   never called, the SEC can be removed to save one byte.
+;                   (The carry-set entry point was suggested by Repose, see 'from' below.)
+;
 ;! op:     unsigned 8x8=16
 ;! in:     x = X  y = Y
 ;! out:    $0a, A
 ;! entry:  mult
 ;! poke:   $07=$02 $09=$04
 ;! method: tables of squares
-;! from:   TobyLobster (2023), based on [Nick Jameson's 3D Demo](https://github.com/simondotm/bbc-micro-3d/tree/master/source) for the BBC Micro (1994)
+;! from:   TobyLobster (2023), based on [Nick Jameson's 3D Demo](https://github.com/simondotm/bbc-micro-3d/tree/master/source) for the BBC Micro (1994). Carry-set entry point from [*Repose at 6502.org*](https://6502.org/forum/viewtopic.php?p=119967&sid=13979bfeb06ba09374dd8220b8837f45#p119967) (2026)
+;! notes:  Alternative entry point 'mult_carry_set' saves two cycles if carry is known to be set on entry
 
 result          = $04   ; 2 bytes
 
@@ -66,13 +74,15 @@ squaretable2_msb
 ; On Entry:
 ;  X: multiplier
 ;  Y: multiplicand
+;  (carry must be set if entering at mult_carry_set)
 ; On Exit:
 ;  (prod_low, A): product
 mult
+    sec
+mult_carry_set              ; alternative entry point if carry is known to be set
     stx lmul0
     stx lmul1
     tya
-    sec
     sbc lmul0
     tax
     lda (lmul0),Y
